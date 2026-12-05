@@ -1,4 +1,4 @@
-import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
+import { Component, computed, ElementRef, inject, linkedSignal, signal, viewChild } from '@angular/core';
 import { FormField, FormRoot, form, required, validate } from '@angular/forms/signals';
 import {
   ChineseAnimal,
@@ -8,9 +8,10 @@ import {
   parseIsoDate,
 } from '../models/horoscope';
 import { HoroscopeService } from '../services/horoscope-service';
+import { HoroscopeShare } from './horoscope-share/horoscope-share';
 
 @Component({
-  imports: [FormRoot, FormField],
+  imports: [FormRoot, FormField, HoroscopeShare],
   selector: 'app-horoscope',
   styleUrl: './horoscope.css',
   templateUrl: './horoscope.html',
@@ -22,6 +23,9 @@ export class Horoscope {
   protected readonly elements = this.horoscopeService.elements;
   protected readonly horoscope = this.horoscopeService.horoscope;
   protected readonly currentEntry = this.horoscopeService.currentEntry;
+  protected readonly shareOpen = signal(false);
+
+  private readonly shareButton = viewChild<ElementRef<HTMLButtonElement>>('shareButton');
 
   protected readonly minDate = MIN_HOROSCOPE_DATE;
   protected readonly maxDate = MAX_HOROSCOPE_DATE;
@@ -103,7 +107,17 @@ export class Horoscope {
     this.horoscopeService.nextRandomEntry();
   }
 
+  protected toggleSharePanel(): void {
+    this.shareOpen.update((open) => !open);
+  }
+
+  protected closeSharePanel(): void {
+    this.shareOpen.set(false);
+    this.shareButton()?.nativeElement.focus();
+  }
+
   protected clearHoroscope(): void {
+    this.shareOpen.set(false);
     this.horoscopeService.clear();
     this.birthDateModel.set({ birthDate: '' });
     this.horoscopeForm().reset();

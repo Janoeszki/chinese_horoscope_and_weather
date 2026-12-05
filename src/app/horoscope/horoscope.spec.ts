@@ -222,4 +222,50 @@ describe('Horoscope', () => {
     expect(el.querySelector('.empty-prompt')).toBeTruthy();
     expect(el.querySelector('.sign-title')).toBeNull();
   });
+
+  it('toggles the share panel for an active horoscope and closes it on close or clear', () => {
+    const fixture = createHoroscopeFixture();
+    const el = fixture.nativeElement as HTMLElement;
+
+    const getShareButton = () =>
+      Array.from(el.querySelectorAll('button')).find(
+        (btn) => btn.textContent?.trim() === 'Share',
+      );
+
+    expect(getShareButton()).toBeUndefined();
+    expect(el.querySelector('app-horoscope-share')).toBeNull();
+
+    mockService.horoscopeState.set(SAMPLE_HOROSCOPE);
+    mockService.currentEntryState.set(SAMPLE_QUOTE_ENTRY);
+    fixture.detectChanges();
+
+    const shareButton = getShareButton();
+    expect(shareButton).toBeTruthy();
+    expect(shareButton?.getAttribute('aria-expanded')).toBe('false');
+
+    shareButton?.click();
+    fixture.detectChanges();
+
+    expect(shareButton?.getAttribute('aria-expanded')).toBe('true');
+    expect(el.querySelector('app-horoscope-share')).toBeTruthy();
+
+    const closeShareBtn = el.querySelector('.share-close-btn') as HTMLButtonElement | null;
+    closeShareBtn?.click();
+    fixture.detectChanges();
+
+    expect(shareButton?.getAttribute('aria-expanded')).toBe('false');
+    expect(el.querySelector('app-horoscope-share')).toBeNull();
+
+    shareButton?.click();
+    fixture.detectChanges();
+    expect(el.querySelector('app-horoscope-share')).toBeTruthy();
+
+    const clearButton = Array.from(el.querySelectorAll('button')).find(
+      (btn) => btn.textContent?.trim() === 'Clear',
+    );
+    clearButton?.click();
+    fixture.detectChanges();
+
+    expect(el.querySelector('app-horoscope-share')).toBeNull();
+  });
 });

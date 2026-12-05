@@ -97,6 +97,16 @@
           New quote or feature
         </button>
         <button
+          #shareButton
+          type="button"
+          class="action-btn action-btn-secondary"
+          [attr.aria-expanded]="shareOpen()"
+          aria-controls="horoscope-share-panel"
+          (click)="toggleSharePanel()"
+        >
+          Share
+        </button>
+        <button
           type="button"
           class="action-btn action-btn-secondary"
           (click)="clearHoroscope()"
@@ -104,6 +114,15 @@
           Clear
         </button>
       </div>
+
+      @if (shareOpen()) {
+        <app-horoscope-share
+          id="horoscope-share-panel"
+          [horoscope]="active"
+          [entry]="currentEntry()"
+          (closed)="closeSharePanel()"
+        />
+      }
     } @else {
       <p class="empty-prompt">
         Enter your birth date above, or pick an animal and element to explore.
