@@ -87,11 +87,11 @@ export class HoroscopeShareService {
 
     const theme = ELEMENT_CARD_THEMES[horoscope.element];
     const size = 1080;
-    const fontStack = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+    const fontStack = "PingFang SC, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
 
     const bgGradient = ctx.createLinearGradient(0, 0, size, size);
     bgGradient.addColorStop(0, theme.surface);
-    bgGradient.addColorStop(1, '#f8fafc');
+    bgGradient.addColorStop(1, '#f7f7f7');
     ctx.fillStyle = bgGradient;
     ctx.fillRect(0, 0, size, size);
 
@@ -105,7 +105,7 @@ export class HoroscopeShareService {
     ctx.fillStyle = '#ffffff';
     ctx.fill();
     ctx.lineWidth = 3;
-    ctx.strokeStyle = '#cbd5e1';
+    ctx.strokeStyle = '#e5e5e5';
     ctx.stroke();
     ctx.clip();
 
@@ -145,13 +145,13 @@ export class HoroscopeShareService {
 
     cursorY += 72;
 
-    ctx.fillStyle = '#0f172a';
+    ctx.fillStyle = '#191919';
     ctx.font = `700 68px ${fontStack}`;
     ctx.fillText(`${horoscope.element} ${horoscope.animal}`, innerX, cursorY);
     cursorY += 86;
 
     if (horoscope.zodiacYear !== null) {
-      ctx.fillStyle = '#475569';
+      ctx.fillStyle = '#565656';
       ctx.font = `500 28px ${fontStack}`;
       ctx.fillText(`Chinese zodiac year: ${horoscope.zodiacYear}`, innerX, cursorY);
       cursorY += 54;
@@ -159,7 +159,7 @@ export class HoroscopeShareService {
       cursorY += 14;
     }
 
-    ctx.fillStyle = '#334155';
+    ctx.fillStyle = '#565656';
     ctx.font = `400 30px ${fontStack}`;
     cursorY = this.drawWrappedText(ctx, horoscope.elementSummary, innerX, cursorY, innerWidth, 44, 3);
     cursorY += 32;
@@ -180,10 +180,10 @@ export class HoroscopeShareService {
 
       ctx.save();
       this.roundedRectPath(ctx, innerX, cursorY, innerWidth, safeBoxHeight, 18);
-      ctx.fillStyle = '#f8fafc';
+      ctx.fillStyle = '#f7f7f7';
       ctx.fill();
       ctx.lineWidth = 2;
-      ctx.strokeStyle = '#cbd5e1';
+      ctx.strokeStyle = '#e5e5e5';
       ctx.stroke();
       ctx.clip();
 
@@ -195,7 +195,7 @@ export class HoroscopeShareService {
       ctx.font = `700 22px ${fontStack}`;
       ctx.fillText(entryLabel, innerX + 32, cursorY + 26);
 
-      ctx.fillStyle = '#0f172a';
+      ctx.fillStyle = '#191919';
       ctx.font = `${entry.kind === 'quote' ? 'italic ' : ''}400 29px ${fontStack}`;
       let lineY = cursorY + 68;
       for (const line of wrappedLines) {
@@ -207,7 +207,7 @@ export class HoroscopeShareService {
       }
     }
 
-    ctx.fillStyle = '#64748b';
+    ctx.fillStyle = '#666666';
     ctx.font = `600 24px ${fontStack}`;
     ctx.fillText('Chinese Horoscope & Weather', innerX, cardY + cardHeight - 60);
 
@@ -462,13 +462,13 @@ export class HoroscopeShareService {
       }
 
       this.roundedRectPath(ctx, x, y, pillWidth, pillHeight, 22);
-      ctx.fillStyle = '#f1f5f9';
+      ctx.fillStyle = '#f7f7f7';
       ctx.fill();
       ctx.lineWidth = 1.5;
-      ctx.strokeStyle = '#cbd5e1';
+      ctx.strokeStyle = '#d9d9d9';
       ctx.stroke();
 
-      ctx.fillStyle = '#1e293b';
+      ctx.fillStyle = '#191919';
       ctx.fillText(trait, x + padX, y + 10);
 
       x += pillWidth + gap;
