@@ -1,9 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Horoscope } from './horoscope/horoscope';
 import { Weather } from './weather/weather';
 
 @Component({
-  imports: [RouterOutlet, Weather],
+  imports: [RouterOutlet, Weather, Horoscope],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
