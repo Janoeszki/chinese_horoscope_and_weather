@@ -1,12 +1,13 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Weather } from './weather/weather';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, Weather],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('chinese_horoscope_and_weather');
+  protected readonly title = signal('Chinese Horoscope & Weather');
 }
