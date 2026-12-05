@@ -11,12 +11,12 @@ export interface ElementCardTheme {
 
 export const ELEMENT_CARD_THEMES: Readonly<Record<ChineseElement, ElementCardTheme>> = {
   Wood: {
-    accent: '#047857',
-    accentDark: '#065f46',
-    surface: '#ecfdf5',
-    badgeBg: '#ecfdf5',
-    badgeText: '#065f46',
-    badgeBorder: '#047857',
+    accent: '#07c160',
+    accentDark: '#056f36',
+    surface: '#e7f8ef',
+    badgeBg: '#e7f8ef',
+    badgeText: '#056f36',
+    badgeBorder: '#068240',
   },
   Fire: {
     accent: '#b91c1c',

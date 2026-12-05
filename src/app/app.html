@@ -1,8 +1,64 @@
-<main class="app-shell">
-  <h1 class="app-title">{{ title() }}</h1>
-  <div class="dashboard-grid">
-    <app-weather />
-    <app-horoscope />
-  </div>
-  <router-outlet />
-</main>
+<div class="page-layout">
+  <header class="hero-banner">
+    <div class="hero-arch" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="hero-brand">
+        <svg class="hero-emblem" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+          <path
+            fill="currentColor"
+            d="M17.5 6C10.04 6 4 11.15 4 17.5c0 3.55 1.9 6.72 4.86 8.83l-1.2 4.17 4.46-2.23c1.66.48 3.47.73 5.38.73.54 0 1.08-.02 1.6-.07A10.7 10.7 0 0 1 18 24.1C18 17.97 23.6 13 30.5 13c.17 0 .33.01.5.02C29.44 8.87 23.98 6 17.5 6Z"
+          />
+          <circle cx="13" cy="15.5" r="1.6" fill="#137740" />
+          <circle cx="21" cy="15.5" r="1.6" fill="#137740" />
+          <path
+            fill="currentColor"
+            d="M30.5 15C24.7 15 20 19.03 20 24c0 4.97 4.7 9 10.5 9 1.38 0 2.7-.23 3.91-.65l3.69 1.85-.98-3.42C39.48 29.11 41 26.7 41 24c0-4.97-4.7-9-10.5-9Z"
+          />
+          <circle cx="30.5" cy="24" r="3.2" fill="#137740" />
+        </svg>
+        <h1 class="app-title">{{ title() }}</h1>
+      </div>
+      <p class="hero-tagline">Live worldwide weather, local clocks, and your Chinese zodiac sign</p>
+      <nav class="hero-nav" aria-label="Dashboard sections">
+        <a class="hero-circle-link" href="#weather-section">
+          <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4.5" fill="currentColor" />
+            <path
+              fill="currentColor"
+              d="M11 2h2v3h-2V2Zm0 17h2v3h-2v-3ZM2 11h3v2H2v-2Zm17 0h3v2h-3v-2ZM4.93 6.34l1.41-1.41 2.12 2.12-1.41 1.41-2.12-2.12Zm10.61 10.61 1.41-1.41 2.12 2.12-1.41 1.41-2.12-2.12Zm3.53-10.61-2.12 2.12-1.41-1.41 2.12-2.12 1.41 1.41ZM8.46 16.95l-2.12 2.12-1.41-1.41 2.12-2.12 1.41 1.41Z"
+            />
+          </svg>
+          <span>Weather</span>
+        </a>
+        <a class="hero-circle-link" href="#horoscope-section">
+          <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path
+              fill="currentColor"
+              d="M12 2.5 14.6 8.4l6.4.65-4.82 4.24 1.4 6.21L12 16.28 6.42 19.5l1.4-6.21L3 9.05l6.4-.65L12 2.5Z"
+            />
+          </svg>
+          <span>Horoscope</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <div class="dashboard-grid">
+      <app-weather id="weather-section" />
+      <app-horoscope id="horoscope-section" />
+    </div>
+    <router-outlet />
+  </main>
+
+  <footer class="app-footer">
+    <p class="footer-links">
+      <span>Live World Weather</span>
+      <span class="footer-sep" aria-hidden="true">|</span>
+      <span>Local Clocks</span>
+      <span class="footer-sep" aria-hidden="true">|</span>
+      <span>Chinese Zodiac &amp; Elements</span>
+    </p>
+    <p class="footer-note">Chinese Horoscope &amp; Weather</p>
+  </footer>
+</div>

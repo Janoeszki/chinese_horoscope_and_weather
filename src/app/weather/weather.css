@@ -1,42 +1,62 @@
 :host {
   display: block;
   width: 100%;
-  max-width: 34rem;
+  max-width: 35rem;
+  scroll-margin-top: 1.5rem;
 }
 
 .weather-card {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-  padding: 1.5rem;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-radius: 1rem;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-  color: #0f172a;
+  padding: 1.75rem;
+  background: var(--wx-surface);
+  border: 1px solid var(--wx-border-subtle);
+  border-radius: var(--wx-radius-lg);
+  box-shadow: var(--wx-shadow-card);
+  color: var(--wx-text-primary);
 }
 
 .weather-header {
   display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.card-icon-weather {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 10px;
+  background: #fff7db;
+  color: #e59e00;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.weather-header-text {
+  display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.2rem;
+  min-width: 0;
 }
 
 .weather-heading {
   margin: 0;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #0f172a;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--wx-text-primary);
 }
 
 .location-line {
   margin: 0;
   font-size: 0.95rem;
-  color: #475569;
+  color: var(--wx-text-secondary);
 }
 
 .timezone {
   font-size: 0.875rem;
+  color: var(--wx-text-muted);
 }
 
 .clock-block {
@@ -47,47 +67,48 @@
 
 .clock-time {
   font-variant-numeric: tabular-nums;
-  font-size: 2.25rem;
-  font-weight: 700;
+  font-size: 2.35rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   line-height: 1.1;
-  color: #0f172a;
+  color: var(--wx-text-primary);
 }
 
 .clock-date {
   margin: 0;
   font-size: 0.95rem;
-  color: #475569;
+  color: var(--wx-text-secondary);
 }
 
 .condition-block {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  padding: 1rem 1.25rem;
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
-  border-radius: 0.75rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--wx-surface-subtle);
+  border: 1px solid var(--wx-border-subtle);
+  border-radius: var(--wx-radius-md);
 }
 
 .condition-main {
   margin: 0;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #0f172a;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--wx-text-primary);
 }
 
 .condition-temp {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 600;
-  color: #1d4ed8;
+  color: var(--wx-green-text);
 }
 
 .status-message,
 .updating-note {
   margin: 0;
   font-size: 0.95rem;
-  color: #475569;
+  color: var(--wx-text-secondary);
 }
 
 .error-box {
@@ -97,10 +118,10 @@
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.75rem 1rem;
-  background: #fef2f2;
-  color: #991b1b;
-  border: 1px solid #b91c1c;
-  border-radius: 0.5rem;
+  background: var(--wx-danger-bg);
+  color: var(--wx-danger-text);
+  border: 1px solid var(--wx-danger-border);
+  border-radius: var(--wx-radius-sm);
 }
 
 .error-box p {
@@ -115,23 +136,30 @@
 
 .location-btn {
   padding: 0.45rem 0.9rem;
-  background: #f8fafc;
-  color: #0f172a;
-  border: 1px solid #64748b;
-  border-radius: 9999px;
+  background: var(--wx-surface-subtle);
+  color: var(--wx-text-primary);
+  border: 1px solid var(--wx-border-btn);
+  border-radius: var(--wx-radius-sm);
+  font: inherit;
   font-size: 0.9rem;
   font-weight: 500;
   cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .location-btn:hover {
-  background: #e2e8f0;
+  background: var(--wx-btn-neutral-hover);
 }
 
 .location-btn.is-active {
-  background: #1d4ed8;
-  color: #ffffff;
-  border-color: #1d4ed8;
+  background: var(--wx-green-tint);
+  color: var(--wx-green-text);
+  border-color: var(--wx-green-interactive);
+  font-weight: 600;
+}
+
+.location-btn.is-active:hover {
+  background: var(--wx-green-tint-hover);
 }
 
 .weather-actions {
@@ -141,30 +169,32 @@
 }
 
 .action-btn {
-  padding: 0.55rem 1rem;
-  background: #1d4ed8;
+  padding: 0.6rem 1.1rem;
+  background: var(--wx-green-interactive);
   color: #ffffff;
-  border: 1px solid #1d4ed8;
-  border-radius: 0.5rem;
-  font-size: 0.95rem;
-  font-weight: 600;
+  border: 1px solid var(--wx-green-interactive);
+  border-radius: var(--wx-radius-sm);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
   cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .action-btn:hover:not(:disabled) {
-  background: #1e40af;
-  border-color: #1e40af;
+  background: var(--wx-green-hover);
+  border-color: var(--wx-green-hover);
 }
 
 .action-btn-secondary {
-  background: #ffffff;
-  color: #0f172a;
-  border-color: #64748b;
+  background: var(--wx-btn-neutral);
+  color: var(--wx-text-primary);
+  border-color: var(--wx-border-btn);
 }
 
 .action-btn-secondary:hover:not(:disabled) {
-  background: #f1f5f9;
-  border-color: #475569;
+  background: var(--wx-btn-neutral-hover);
+  border-color: #999999;
 }
 
 button:disabled {
@@ -173,6 +203,6 @@ button:disabled {
 }
 
 button:focus-visible {
-  outline: 3px solid #1d4ed8;
+  outline: 3px solid var(--wx-green-interactive);
   outline-offset: 2px;
 }
