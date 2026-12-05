@@ -1,1 +1,57 @@
-<p>weather works!</p>
+<section class="weather-card" aria-labelledby="weather-heading">
+  <header class="weather-header">
+    <h2 id="weather-heading" class="weather-heading">Weather Around the World</h2>
+    <p class="location-line">
+      {{ selectedLocation().city }}, {{ selectedLocation().country }}
+      <span class="timezone">({{ activeTimeZone() }})</span>
+    </p>
+  </header>
+
+  <div class="clock-block" aria-label="Current local date and time">
+    <time class="clock-time" [attr.datetime]="isoDateTime()">{{ formattedTime() }}</time>
+    <p class="clock-date">{{ formattedDate() }}</p>
+  </div>
+
+  <div class="condition-block" aria-live="polite" [attr.aria-busy]="isLoading()">
+    @if (isLoading() && !condition()) {
+      <p class="status-message">Loading weather for {{ selectedLocation().city }}...</p>
+    } @else if (error(); as errorMessage) {
+      <div class="error-box" role="alert">
+        <p>{{ errorMessage }}</p>
+        <button type="button" class="action-btn" (click)="refresh()">Retry</button>
+      </div>
+    } @else if (condition(); as current) {
+      <p class="condition-main">{{ current.main }}</p>
+      <p class="condition-temp">{{ current.temperatureC }} °C</p>
+      @if (isLoading()) {
+        <p class="updating-note">Updating...</p>
+      }
+    }
+  </div>
+
+  <div class="location-picker" role="group" aria-label="Select a location">
+    @for (loc of locations; track loc.id) {
+      <button
+        type="button"
+        class="location-btn"
+        [class.is-active]="loc.id === selectedLocation().id"
+        [attr.aria-pressed]="loc.id === selectedLocation().id"
+        (click)="selectLocation(loc.id)"
+      >
+        {{ loc.city }}
+      </button>
+    }
+  </div>
+
+  <div class="weather-actions">
+    <button type="button" class="action-btn" (click)="selectNextLocation()">Change location</button>
+    <button
+      type="button"
+      class="action-btn action-btn-secondary"
+      [disabled]="isLoading()"
+      (click)="refresh()"
+    >
+      Refresh
+    </button>
+  </div>
+</section>
