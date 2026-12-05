@@ -1,1 +1,113 @@
-<p>horoscope works!</p>
+<section class="horoscope-card" aria-labelledby="horoscope-heading">
+  <header class="horoscope-header">
+    <h2 id="horoscope-heading" class="horoscope-heading">Chinese Horoscope</h2>
+    <p class="horoscope-subtitle">
+      Find your zodiac animal, element, and a random quote or feature.
+    </p>
+  </header>
+
+  <form class="birth-form" [formRoot]="horoscopeForm">
+    <div class="field-group">
+      <label class="field-label" for="birth-date">Birth date</label>
+      <div class="birth-input-row">
+        <input
+          id="birth-date"
+          type="date"
+          class="date-input"
+          [formField]="horoscopeForm.birthDate"
+          [min]="minDate"
+          [max]="maxDate"
+          [attr.aria-invalid]="birthDateError() ? 'true' : null"
+          [attr.aria-describedby]="birthDateError() ? 'birth-date-error' : null"
+        />
+        <button type="submit" class="action-btn">Show horoscope</button>
+      </div>
+      @if (birthDateError(); as errorMessage) {
+        <p id="birth-date-error" class="field-error" role="alert">{{ errorMessage }}</p>
+      }
+    </div>
+  </form>
+
+  <div class="explorer-group" role="group" aria-label="Explore by animal and element">
+    <div class="select-field">
+      <label class="field-label" for="horoscope-animal">Animal</label>
+      <select
+        id="horoscope-animal"
+        class="select-input"
+        [value]="selectedAnimal()"
+        (change)="onAnimalChange($event)"
+      >
+        @for (animal of animals; track animal) {
+          <option [value]="animal">{{ animal }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="select-field">
+      <label class="field-label" for="horoscope-element">Element</label>
+      <select
+        id="horoscope-element"
+        class="select-input"
+        [value]="selectedElement()"
+        (change)="onElementChange($event)"
+      >
+        @for (element of elements; track element) {
+          <option [value]="element">{{ element }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <div class="result-block" aria-live="polite">
+    @if (horoscope(); as active) {
+      <div class="sign-header">
+        <div class="sign-title-row">
+          <h3 class="sign-title">{{ active.element }} {{ active.animal }}</h3>
+          <span [class]="'element-badge ' + elementClass()">Element: {{ active.element }}</span>
+        </div>
+        @if (active.zodiacYear !== null) {
+          <p class="zodiac-year">Chinese zodiac year: {{ active.zodiacYear }}</p>
+        }
+      </div>
+
+      <p class="element-summary">{{ active.elementSummary }}</p>
+
+      <ul class="trait-list" aria-label="Sign traits">
+        @for (trait of active.animalTraits; track trait) {
+          <li class="trait-chip">{{ trait }}</li>
+        }
+        @for (trait of active.elementTraits; track trait) {
+          <li class="trait-chip">{{ trait }}</li>
+        }
+      </ul>
+
+      @if (currentEntry(); as entry) {
+        <div class="entry-box">
+          <span class="entry-tag">{{ entryLabel() }}</span>
+          @if (entry.kind === 'quote') {
+            <blockquote class="entry-text entry-quote">{{ entry.text }}</blockquote>
+          } @else {
+            <p class="entry-text">{{ entry.text }}</p>
+          }
+        </div>
+      }
+
+      <div class="horoscope-actions">
+        <button type="button" class="action-btn" (click)="showAnotherEntry()">
+          New quote or feature
+        </button>
+        <button
+          type="button"
+          class="action-btn action-btn-secondary"
+          (click)="clearHoroscope()"
+        >
+          Clear
+        </button>
+      </div>
+    } @else {
+      <p class="empty-prompt">
+        Enter your birth date above, or pick an animal and element to explore.
+      </p>
+    }
+  </div>
+</section>

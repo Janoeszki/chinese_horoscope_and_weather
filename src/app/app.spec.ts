@@ -44,4 +44,11 @@ describe('App', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('main app-weather')).toBeTruthy();
   });
+
+  it('should mount the horoscope component inside main', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('main app-horoscope')).toBeTruthy();
+  });
 });

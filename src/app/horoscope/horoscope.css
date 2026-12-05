@@ -1,0 +1,252 @@
+:host {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+}
+
+.horoscope-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  color: #0f172a;
+}
+
+.horoscope-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.horoscope-heading {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.horoscope-subtitle,
+.zodiac-year,
+.element-summary,
+.empty-prompt {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+.birth-form,
+.field-group,
+.select-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.birth-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.date-input,
+.select-input {
+  min-height: 2.5rem;
+  padding: 0.45rem 0.75rem;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #64748b;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.date-input {
+  flex: 1 1 11rem;
+}
+
+.field-error {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #991b1b;
+}
+
+.explorer-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (max-width: 28rem) {
+  .explorer-group {
+    grid-template-columns: 1fr;
+  }
+}
+
+.result-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1rem 1.25rem;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+}
+
+.sign-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sign-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.sign-title {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.element-badge {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid #475569;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.element-badge-wood {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #047857;
+}
+
+.element-badge-fire {
+  background: #fef2f2;
+  color: #991b1b;
+  border-color: #b91c1c;
+}
+
+.element-badge-earth {
+  background: #fffbeb;
+  color: #92400e;
+  border-color: #b45309;
+}
+
+.element-badge-metal {
+  background: #f1f5f9;
+  color: #334155;
+  border-color: #475569;
+}
+
+.element-badge-water {
+  background: #eff6ff;
+  color: #1e40af;
+  border-color: #1d4ed8;
+}
+
+.trait-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trait-chip {
+  padding: 0.2rem 0.6rem;
+  background: #f1f5f9;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.entry-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.9rem 1rem;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #1d4ed8;
+  border-radius: 0.5rem;
+}
+
+.entry-tag {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #1e40af;
+}
+
+.entry-text {
+  margin: 0;
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+.entry-quote {
+  font-style: italic;
+}
+
+.horoscope-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.action-btn {
+  padding: 0.55rem 1rem;
+  background: #1d4ed8;
+  color: #ffffff;
+  border: 1px solid #1d4ed8;
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.action-btn:hover:not(:disabled) {
+  background: #1e40af;
+  border-color: #1e40af;
+}
+
+.action-btn-secondary {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #64748b;
+}
+
+.action-btn-secondary:hover:not(:disabled) {
+  background: #f1f5f9;
+  border-color: #475569;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
