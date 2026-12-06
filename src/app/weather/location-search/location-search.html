@@ -1,0 +1,84 @@
+<div class="search-wrapper">
+  <form class="search-form" role="search" (submit)="onSubmit($event)">
+    <label for="weather-location-search" class="sr-only">Search for a city or country</label>
+    <div class="search-input-group">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          fill="currentColor"
+          d="M10.5 3a7.5 7.5 0 0 1 5.96 12.04l4.25 4.25-1.42 1.42-4.25-4.25A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"
+        />
+      </svg>
+      <input
+        id="weather-location-search"
+        class="search-input"
+        type="search"
+        role="combobox"
+        autocomplete="off"
+        [value]="query()"
+        [attr.aria-expanded]="showDropdown()"
+        aria-controls="location-search-listbox"
+        aria-autocomplete="list"
+        [attr.aria-activedescendant]="activeOptionId()"
+        (input)="onInput($event)"
+        (focus)="onFocus()"
+        (keydown)="onKeydown($event)"
+        placeholder="Search any city or country (e.g. Paris, Japan)..."
+      />
+      @if (query().length > 0) {
+        <button
+          type="button"
+          class="clear-btn"
+          aria-label="Clear search"
+          (click)="clearSearch()"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path
+              fill="currentColor"
+              d="m18.3 5.71-1.41-1.42L12 9.17 7.11 4.29 5.7 5.71 10.59 10.6 5.7 15.49l1.41 1.41L12 12.01l4.89 4.89 1.41-1.41-4.89-4.89 4.89-4.89Z"
+            />
+          </svg>
+        </button>
+      }
+    </div>
+    <button type="submit" class="search-submit">Search</button>
+  </form>
+
+  @if (showDropdown()) {
+    <div class="search-dropdown">
+      @if (results().length > 0) {
+        <ul
+          id="location-search-listbox"
+          class="search-results"
+          role="listbox"
+          aria-label="Matching locations"
+        >
+          @for (item of results(); track item.id) {
+            <li
+              class="search-option"
+              role="option"
+              [id]="'location-option-' + $index"
+              [attr.aria-selected]="$index === activeIndex()"
+              [class.is-highlighted]="$index === activeIndex()"
+              (mousedown)="$event.preventDefault()"
+              (click)="selectResult(item)"
+            >
+              <div class="option-main">
+                <span class="option-name">{{ item.name }}</span>
+                @if (formatRegion(item); as region) {
+                  <span class="option-region">{{ region }}</span>
+                }
+              </div>
+              <span class="option-coords">{{ formatResultCoords(item) }}</span>
+            </li>
+          }
+        </ul>
+      } @else if (isSearching()) {
+        <p class="search-status" role="status">Searching places...</p>
+      } @else if (error(); as errorMsg) {
+        <p class="search-status search-error" role="alert">{{ errorMsg }}</p>
+      } @else if (hasSearched()) {
+        <p class="search-status" role="status">No matching cities or countries found.</p>
+      }
+    </div>
+  }
+</div>

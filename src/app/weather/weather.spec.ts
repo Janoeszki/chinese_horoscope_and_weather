@@ -1,10 +1,12 @@
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
+  OpenMeteoGeocodingResult,
   WeatherCondition,
   WeatherLocation,
   WORLD_WEATHER_LOCATIONS,
 } from '../models/weather';
+import { LocationSearchService } from '../services/location-search-service';
 import { WeatherService } from '../services/weather-service';
 import { Weather } from './weather';
 
@@ -12,6 +14,7 @@ function createMockWeatherService() {
   const selectedLocationState = signal<WeatherLocation>(WORLD_WEATHER_LOCATIONS[0]);
   const conditionState = signal<WeatherCondition | null>(null);
   const isLoadingState = signal<boolean>(false);
+  const isResolvingPlaceState = signal<boolean>(false);
   const errorState = signal<string | null>(null);
 
   return {
@@ -19,6 +22,7 @@ function createMockWeatherService() {
     selectedLocation: selectedLocationState.asReadonly(),
     condition: conditionState.asReadonly(),
     isLoading: isLoadingState.asReadonly(),
+    isResolvingPlace: isResolvingPlaceState.asReadonly(),
     error: errorState.asReadonly(),
     selectLocation: vi.fn((locationId: string) => {
       const match = WORLD_WEATHER_LOCATIONS.find((loc) => loc.id === locationId);
@@ -27,23 +31,60 @@ function createMockWeatherService() {
       }
     }),
     selectNextLocation: vi.fn(),
+    selectCustomLocation: vi.fn((location: WeatherLocation) => {
+      selectedLocationState.set(location);
+    }),
+    pingCoordinates: vi.fn(),
     refresh: vi.fn(),
     selectedLocationState,
     conditionState,
     isLoadingState,
+    isResolvingPlaceState,
     errorState,
+  };
+}
+
+function createMockLocationSearchService() {
+  const queryState = signal('');
+  const resultsState = signal<readonly OpenMeteoGeocodingResult[]>([]);
+  const isSearchingState = signal(false);
+  const errorState = signal<string | null>(null);
+  const hasSearchedState = signal(false);
+
+  return {
+    query: queryState.asReadonly(),
+    results: resultsState.asReadonly(),
+    isSearching: isSearchingState.asReadonly(),
+    error: errorState.asReadonly(),
+    hasSearched: hasSearchedState.asReadonly(),
+    setQuery: vi.fn((value: string) => queryState.set(value)),
+    searchNow: vi.fn(),
+    clear: vi.fn(() => {
+      queryState.set('');
+      resultsState.set([]);
+    }),
+    queryState,
+    resultsState,
+    isSearchingState,
+    errorState,
+    hasSearchedState,
   };
 }
 
 describe('Weather', () => {
   let mockService: ReturnType<typeof createMockWeatherService>;
+  let mockSearchService: ReturnType<typeof createMockLocationSearchService>;
 
   beforeEach(async () => {
     mockService = createMockWeatherService();
+    mockSearchService = createMockLocationSearchService();
 
     await TestBed.configureTestingModule({
       imports: [Weather],
-      providers: [{ provide: WeatherService, useValue: mockService }],
+      providers: [
+        { provide: WeatherService, useValue: mockService },
+        { provide: LocationSearchService, useValue: mockSearchService },
+      ],
     }).compileComponents();
   });
 
@@ -88,7 +129,7 @@ describe('Weather', () => {
     const refreshButton = buttons.find((btn) => btn.textContent?.trim() === 'Refresh');
 
     expect(conditionBlock?.getAttribute('aria-busy')).toBe('true');
-    expect(conditionBlock?.textContent).toContain('Loading weather for Hasselt...');
+    expect(conditionBlock?.textContent).toContain('Loading weather for Hasselt, Belgium...');
     expect(conditionBlock?.querySelector('app-weather-symbol')).toBeNull();
     expect(refreshButton?.disabled).toBe(true);
   });
@@ -183,6 +224,58 @@ describe('Weather', () => {
 
     expect(mockService.selectNextLocation).toHaveBeenCalledTimes(1);
     expect(mockService.refresh).toHaveBeenCalledTimes(1);
+  });
+
+  it('connects location search selection, map pings, and resolving indicator', () => {
+    mockSearchService.queryState.set('Paris');
+    mockSearchService.resultsState.set([
+      {
+        id: 2988507,
+        name: 'Paris',
+        latitude: 48.8534,
+        longitude: 2.3488,
+        country: 'France',
+        timezone: 'Europe/Paris',
+      },
+    ]);
+
+    const fixture = createWeatherFixture();
+    const el = fixture.nativeElement as HTMLElement;
+    const input = el.querySelector<HTMLInputElement>('#weather-location-search');
+    input?.dispatchEvent(new Event('focus'));
+    fixture.detectChanges();
+
+    const option = el.querySelector<HTMLElement>('.search-option');
+    option?.click();
+    fixture.detectChanges();
+
+    expect(mockService.selectCustomLocation).toHaveBeenCalledWith({
+      id: 'search-2988507',
+      city: 'Paris',
+      country: 'France',
+      latitude: 48.8534,
+      longitude: 2.3488,
+      timeZone: 'Europe/Paris',
+    });
+    expect(el.querySelector('.location-line')?.textContent).toContain('Paris, France');
+
+    mockService.selectedLocationState.set({
+      id: 'custom-japan',
+      city: 'Japan',
+      country: 'Japan',
+      latitude: 36.2,
+      longitude: 138.25,
+      timeZone: 'Asia/Tokyo',
+    });
+    mockService.isResolvingPlaceState.set(true);
+    fixture.detectChanges();
+
+    expect(el.querySelector('.location-line')?.textContent).toContain('Japan (Asia/Tokyo)');
+    expect(el.querySelector('.location-line')?.textContent).not.toContain('Japan, Japan');
+    expect(el.querySelector('.resolving-note')?.textContent?.trim()).toBe('Finding place...');
+
+    const mapCanvas = el.querySelector<HTMLElement>('.map-canvas');
+    expect(mapCanvas).toBeTruthy();
   });
 
   it('clears the clock interval when the component is destroyed', () => {

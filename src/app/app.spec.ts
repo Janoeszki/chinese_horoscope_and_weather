@@ -5,6 +5,7 @@ import { provideRouter, Router } from '@angular/router';
 import { App } from './app';
 import { routes } from './app.routes';
 import { WORLD_WEATHER_LOCATIONS } from './models/weather';
+import { LocationSearchService } from './services/location-search-service';
 import { WeatherService } from './services/weather-service';
 
 function createMockWeatherService() {
@@ -13,10 +14,26 @@ function createMockWeatherService() {
     selectedLocation: signal(WORLD_WEATHER_LOCATIONS[0]).asReadonly(),
     condition: signal(null).asReadonly(),
     isLoading: signal(false).asReadonly(),
+    isResolvingPlace: signal(false).asReadonly(),
     error: signal<string | null>(null).asReadonly(),
     selectLocation: vi.fn(),
     selectNextLocation: vi.fn(),
+    selectCustomLocation: vi.fn(),
+    pingCoordinates: vi.fn(),
     refresh: vi.fn(),
+  };
+}
+
+function createMockLocationSearchService() {
+  return {
+    query: signal('').asReadonly(),
+    results: signal([]).asReadonly(),
+    isSearching: signal(false).asReadonly(),
+    error: signal<string | null>(null).asReadonly(),
+    hasSearched: signal(false).asReadonly(),
+    setQuery: vi.fn(),
+    searchNow: vi.fn(),
+    clear: vi.fn(),
   };
 }
 
@@ -27,6 +44,7 @@ describe('App', () => {
       providers: [
         provideRouter(routes),
         { provide: WeatherService, useValue: createMockWeatherService() },
+        { provide: LocationSearchService, useValue: createMockLocationSearchService() },
       ],
     }).compileComponents();
   });

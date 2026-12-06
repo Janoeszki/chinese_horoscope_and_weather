@@ -137,7 +137,9 @@
 
 .page-container {
   width: 100%;
-  max-width: 35rem;
+  max-width: 56rem;
+  display: flex;
+  justify-content: center;
 }
 
 .app-footer {

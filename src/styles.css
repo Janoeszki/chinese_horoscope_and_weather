@@ -57,4 +57,63 @@ body {
   .hero-content {
     animation: none;
   }
+
+  .wx-map-ping-ring {
+    animation: none;
+  }
+}
+
+/* Leaflet ping marker and WCAG AA attribution contrast */
+.wx-map-ping-icon {
+  position: relative;
+  background: transparent;
+  border: 0;
+}
+
+.wx-map-ping-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--wx-green-interactive);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.wx-map-ping-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--wx-green);
+  animation: wxMapPing 1.4s ease-out 2;
+}
+
+@keyframes wxMapPing {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.leaflet-container:focus-visible {
+  outline: 3px solid var(--wx-green-interactive);
+  outline-offset: -3px;
+}
+
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: var(--wx-text-primary) !important;
+  font-size: 0.7rem !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--wx-green-text) !important;
+  text-decoration: underline;
 }
