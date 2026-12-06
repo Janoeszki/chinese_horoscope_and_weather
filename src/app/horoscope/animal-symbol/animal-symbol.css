@@ -1,0 +1,140 @@
+:host {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.animal-symbol {
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.animal-symbol-xs {
+  width: 1.05rem;
+  height: 1.05rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  --animal-cutout: var(--wx-surface-subtle, #f7f7f7);
+}
+
+.animal-symbol-xs .animal-svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.animal-symbol-md {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--animal-border);
+  background: var(--animal-bg);
+}
+
+.animal-symbol-md .animal-svg {
+  width: 1.55rem;
+  height: 1.55rem;
+}
+
+.animal-symbol-lg {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--animal-border);
+  background: var(--animal-bg);
+}
+
+.animal-symbol-lg .animal-svg {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.animal-svg {
+  display: block;
+}
+
+.animal-primary {
+  fill: var(--animal-primary);
+}
+
+.animal-accent {
+  fill: var(--animal-accent);
+}
+
+.animal-cutout {
+  fill: var(--animal-cutout);
+}
+
+.animal-stroke {
+  stroke: var(--animal-primary);
+}
+
+.animal-primary-stroke {
+  stroke: var(--animal-primary);
+}
+
+.animal-accent-stroke {
+  stroke: var(--animal-accent);
+}
+
+.animal-cutout-stroke {
+  stroke: var(--animal-cutout);
+}
+
+.tone-default {
+  --animal-bg: var(--wx-green-tint, #e7f8ef);
+  --animal-border: rgba(6, 130, 64, 0.25);
+  --animal-primary: #056f36;
+  --animal-accent: #079c4c;
+  --animal-cutout: #e7f8ef;
+}
+
+.tone-wood {
+  --animal-bg: #e7f8ef;
+  --animal-border: rgba(6, 130, 64, 0.28);
+  --animal-primary: #056f36;
+  --animal-accent: #079c4c;
+  --animal-cutout: #e7f8ef;
+}
+
+.tone-fire {
+  --animal-bg: #fef2f2;
+  --animal-border: rgba(185, 28, 28, 0.26);
+  --animal-primary: #991b1b;
+  --animal-accent: #c2410c;
+  --animal-cutout: #fef2f2;
+}
+
+.tone-earth {
+  --animal-bg: #fffbeb;
+  --animal-border: rgba(180, 83, 9, 0.28);
+  --animal-primary: #92400e;
+  --animal-accent: #b45309;
+  --animal-cutout: #fffbeb;
+}
+
+.tone-metal {
+  --animal-bg: #ededed;
+  --animal-border: rgba(71, 85, 105, 0.3);
+  --animal-primary: #334155;
+  --animal-accent: #475569;
+  --animal-cutout: #ededed;
+}
+
+.tone-water {
+  --animal-bg: #eff6ff;
+  --animal-border: rgba(29, 78, 216, 0.26);
+  --animal-primary: #1e40af;
+  --animal-accent: #0369a1;
+  --animal-cutout: #eff6ff;
+}
+
+.animal-symbol-xs.tone-default {
+  --animal-cutout: var(--wx-surface-subtle, #f7f7f7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animal-symbol {
+    transition: none;
+  }
+}
