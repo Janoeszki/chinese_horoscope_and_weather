@@ -7,6 +7,34 @@ export interface WeatherLocation {
   readonly timeZone: string;
 }
 
+export interface MapCoordinates {
+  readonly latitude: number;
+  readonly longitude: number;
+}
+
+export interface OpenMeteoGeocodingResult {
+  readonly id: number;
+  readonly name: string;
+  readonly latitude: number;
+  readonly longitude: number;
+  readonly country?: string;
+  readonly country_code?: string;
+  readonly admin1?: string;
+  readonly timezone?: string;
+}
+
+export interface OpenMeteoGeocodingResponse {
+  readonly results?: readonly OpenMeteoGeocodingResult[];
+}
+
+export interface BigDataCloudReverseGeocodeResponse {
+  readonly city?: string;
+  readonly locality?: string;
+  readonly principalSubdivision?: string;
+  readonly countryName?: string;
+  readonly countryCode?: string;
+}
+
 export const WORLD_WEATHER_LOCATIONS: readonly WeatherLocation[] = [
   {
     id: 'hasselt',
@@ -158,4 +186,76 @@ export function mapWmoCodeToMainCondition(code: number): MainWeatherCondition {
     default:
       return 'Unknown';
   }
+}
+
+export function normalizeLongitude(lng: number): number {
+  const wrapped = ((((lng + 180) % 360) + 360) % 360) - 180;
+  return wrapped === -180 && lng > 0 ? 180 : wrapped;
+}
+
+export function clampLatitude(lat: number): number {
+  return Math.max(-85, Math.min(85, lat));
+}
+
+export function roundCoordinate(value: number): number {
+  return Math.round(value * 10000) / 10000;
+}
+
+export function formatCoordinates(latitude: number, longitude: number): string {
+  const latDir = latitude >= 0 ? 'N' : 'S';
+  const lngDir = longitude >= 0 ? 'E' : 'W';
+  return `${Math.abs(latitude).toFixed(2)}° ${latDir}, ${Math.abs(longitude).toFixed(2)}° ${lngDir}`;
+}
+
+export function formatLocationName(location: Pick<WeatherLocation, 'city' | 'country'>): string {
+  const city = location.city.trim();
+  const country = location.country.trim();
+  if (country && country !== city) {
+    return `${city}, ${country}`;
+  }
+  return city;
+}
+
+export function mapGeocodingResultToLocation(result: OpenMeteoGeocodingResult): WeatherLocation {
+  return {
+    id: `search-${result.id}`,
+    city: result.name,
+    country: result.country || result.admin1 || '',
+    latitude: roundCoordinate(result.latitude),
+    longitude: roundCoordinate(normalizeLongitude(result.longitude)),
+    timeZone: result.timezone || 'UTC',
+  };
+}
+
+export function mapReverseGeocodeToLocation(
+  latitude: number,
+  longitude: number,
+  data: BigDataCloudReverseGeocodeResponse | null,
+): WeatherLocation {
+  const lat = roundCoordinate(clampLatitude(latitude));
+  const lng = roundCoordinate(normalizeLongitude(longitude));
+  const id = `pin-${lat.toFixed(4)}-${lng.toFixed(4)}`;
+
+  const place =
+    data?.city?.trim() || data?.locality?.trim() || data?.principalSubdivision?.trim() || '';
+  const country = data?.countryName?.trim() || '';
+
+  if (place && country && place !== country) {
+    return { id, city: place, country, latitude: lat, longitude: lng, timeZone: 'UTC' };
+  }
+  if (place) {
+    return { id, city: place, country: '', latitude: lat, longitude: lng, timeZone: 'UTC' };
+  }
+  if (country) {
+    return { id, city: country, country: '', latitude: lat, longitude: lng, timeZone: 'UTC' };
+  }
+
+  return {
+    id,
+    city: formatCoordinates(lat, lng),
+    country: '',
+    latitude: lat,
+    longitude: lng,
+    timeZone: 'UTC',
+  };
 }
