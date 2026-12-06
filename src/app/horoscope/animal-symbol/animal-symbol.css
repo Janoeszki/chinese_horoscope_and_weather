@@ -37,16 +37,16 @@
 }
 
 .animal-symbol-lg {
-  width: 3.5rem;
-  height: 3.5rem;
+  width: clamp(2.85rem, 8vw, 3.5rem);
+  height: clamp(2.85rem, 8vw, 3.5rem);
   border-radius: 12px;
   border: 1px solid var(--animal-border);
   background: var(--animal-bg);
 }
 
 .animal-symbol-lg .animal-svg {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 65%;
+  height: 65%;
 }
 
 .animal-svg {

@@ -1,7 +1,7 @@
 :host {
   display: block;
   width: 100%;
-  max-width: 54rem;
+  max-width: 64rem;
   scroll-margin-top: 1.5rem;
 }
 
@@ -15,8 +15,8 @@
 }
 
 .weather-card {
-  gap: 1.25rem;
-  padding: 1.75rem;
+  gap: var(--wx-card-gap);
+  padding: var(--wx-card-pad);
   background: var(--wx-surface);
   border: 1px solid var(--wx-border-subtle);
   border-radius: var(--wx-radius-lg);
@@ -26,7 +26,7 @@
 
 .weather-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.85rem;
 }
 
@@ -48,14 +48,20 @@
 
 .weather-heading {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: clamp(1.05rem, 2.5vw, 1.25rem);
   font-weight: 600;
 }
 
 .location-line {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: clamp(0.875rem, 2vw, 0.95rem);
   color: var(--wx-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.timezone,
+.resolving-note {
+  display: inline-block;
 }
 
 .timezone,
@@ -84,7 +90,7 @@
 
 .clock-time {
   font-variant-numeric: tabular-nums;
-  font-size: 2.35rem;
+  font-size: clamp(1.75rem, 6vw, 2.5rem);
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.1;
@@ -101,7 +107,7 @@
 }
 
 .clock-date {
-  font-size: 0.95rem;
+  font-size: clamp(0.875rem, 2vw, 0.95rem);
   color: var(--wx-text-secondary);
 }
 
@@ -111,7 +117,7 @@
 
 .condition-block {
   gap: 0.35rem;
-  padding: 1.1rem 1.25rem;
+  padding: var(--wx-inner-pad);
   background: var(--wx-surface-subtle);
   border: 1px solid var(--wx-border-subtle);
   border-radius: var(--wx-radius-md);
@@ -120,7 +126,7 @@
 .condition-summary {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: clamp(0.75rem, 2.5vw, 1rem);
 }
 
 .condition-details {
@@ -129,12 +135,13 @@
 }
 
 .condition-main {
-  font-size: 1.35rem;
+  font-size: clamp(1.1rem, 3vw, 1.35rem);
   font-weight: 600;
+  overflow-wrap: break-word;
 }
 
 .condition-temp {
-  font-size: 1.2rem;
+  font-size: clamp(1.05rem, 2.5vw, 1.25rem);
   font-weight: 600;
   color: var(--wx-green-text);
 }
@@ -169,6 +176,7 @@
 }
 
 .location-btn {
+  min-height: var(--wx-control-min-h);
   padding: 0.45rem 0.9rem;
   background: var(--wx-surface-subtle);
   color: var(--wx-text-primary);
@@ -200,47 +208,25 @@
   gap: 0.75rem;
 }
 
-.action-btn {
-  padding: 0.6rem 1.1rem;
-  background: var(--wx-green-interactive);
-  color: #ffffff;
-  border: 1px solid var(--wx-green-interactive);
-  border-radius: var(--wx-radius-sm);
-  font: inherit;
-  font-size: 0.92rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-.action-btn:hover:not(:disabled) {
-  background: var(--wx-green-hover);
-  border-color: var(--wx-green-hover);
-}
-
-.action-btn-secondary {
-  background: var(--wx-btn-neutral);
-  color: var(--wx-text-primary);
-  border-color: var(--wx-border-btn);
-}
-
-.action-btn-secondary:hover:not(:disabled) {
-  background: var(--wx-btn-neutral-hover);
-  border-color: #999999;
-}
-
-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-button:focus-visible {
-  outline: 3px solid var(--wx-green-interactive);
-  outline-offset: 2px;
-}
-
 @media (max-width: 42rem) {
   .weather-readout {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 30rem) {
+  .location-btn {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .weather-actions .action-btn {
+    flex: 1 1 8.5rem;
+    text-align: center;
+  }
+
+  .error-box {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

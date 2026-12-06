@@ -40,14 +40,14 @@
 
 .search-input {
   width: 100%;
-  min-height: 2.55rem;
-  padding: 0.45rem 2.25rem 0.45rem 2.35rem;
+  min-height: var(--wx-control-min-h);
+  padding: 0.45rem 2.6rem 0.45rem 2.35rem;
   background: var(--wx-surface);
   color: var(--wx-text-primary);
   border: 1px solid var(--wx-border-control);
   border-radius: var(--wx-radius-sm);
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 1rem;
   transition: border-color 0.15s ease;
 }
 
@@ -62,11 +62,11 @@
 
 .clear-btn {
   position: absolute;
-  right: 0.4rem;
+  right: 0.25rem;
   display: grid;
   place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 2.15rem;
+  height: 2.15rem;
   padding: 0;
   background: transparent;
   color: var(--wx-text-muted);
@@ -75,12 +75,21 @@
   cursor: pointer;
 }
 
+@media (pointer: coarse) {
+  .clear-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
 .clear-btn:hover {
   color: var(--wx-text-primary);
   background: var(--wx-btn-neutral);
 }
 
 .search-submit {
+  min-height: var(--wx-control-min-h);
+  flex-shrink: 0;
   padding: 0.5rem 1rem;
   background: var(--wx-green-interactive);
   color: #ffffff;
@@ -115,7 +124,7 @@
   margin: 0;
   padding: 0.25rem 0;
   list-style: none;
-  max-height: 15rem;
+  max-height: min(15rem, 42dvh);
   overflow-y: auto;
 }
 
@@ -124,6 +133,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+  min-height: var(--wx-control-min-h);
   padding: 0.6rem 0.9rem;
   cursor: pointer;
   transition: background-color 0.12s ease;
@@ -144,11 +154,13 @@
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--wx-text-primary);
+  overflow-wrap: break-word;
 }
 
 .option-region {
   font-size: 0.82rem;
   color: var(--wx-text-secondary);
+  overflow-wrap: break-word;
 }
 
 .option-coords {
@@ -177,8 +189,20 @@
   outline-offset: 2px;
 }
 
+@media (max-width: 30rem) {
+  .search-option {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+}
+
 @media (max-width: 28rem) {
   .search-form {
     flex-direction: column;
+  }
+
+  .search-submit {
+    width: 100%;
   }
 }

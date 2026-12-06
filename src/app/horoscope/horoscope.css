@@ -1,15 +1,15 @@
 :host {
   display: block;
   width: 100%;
-  max-width: 35rem;
+  max-width: 52rem;
   scroll-margin-top: 1.5rem;
 }
 
 .horoscope-card {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  padding: 1.75rem;
+  gap: var(--wx-card-gap);
+  padding: var(--wx-card-pad);
   background: var(--wx-surface);
   border: 1px solid var(--wx-border-subtle);
   border-radius: var(--wx-radius-lg);
@@ -22,6 +22,10 @@
   display: flex;
   align-items: center;
   gap: 0.85rem;
+}
+
+.horoscope-header {
+  align-items: flex-start;
 }
 
 .sign-identity {
@@ -48,7 +52,7 @@
 
 .horoscope-heading {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: clamp(1.05rem, 2.5vw, 1.25rem);
   font-weight: 600;
 }
 
@@ -57,7 +61,7 @@
 .element-summary,
 .empty-prompt {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: clamp(0.875rem, 2vw, 0.95rem);
   color: var(--wx-text-secondary);
 }
 
@@ -89,14 +93,14 @@
 
 .date-input,
 .select-input {
-  min-height: 2.5rem;
+  min-height: var(--wx-control-min-h);
   padding: 0.45rem 0.75rem;
   background: var(--wx-surface);
   color: var(--wx-text-primary);
   border: 1px solid var(--wx-border-control);
   border-radius: var(--wx-radius-sm);
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 1rem;
   transition: border-color 0.15s ease;
 }
 
@@ -112,6 +116,8 @@
 
 .date-input {
   flex: 1 1 11rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .field-error {
@@ -127,7 +133,7 @@
   gap: 0.75rem;
 }
 
-@media (max-width: 28rem) {
+@media (max-width: 34rem) {
   .explorer-group {
     grid-template-columns: 1fr;
   }
@@ -136,8 +142,8 @@
 .result-block {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
-  padding: 1.1rem 1.25rem;
+  gap: clamp(0.75rem, 2vw, 0.95rem);
+  padding: var(--wx-inner-pad);
   background: var(--wx-surface-subtle);
   border: 1px solid var(--wx-border-subtle);
   border-radius: var(--wx-radius-md);
@@ -157,15 +163,20 @@
   gap: 0.75rem;
 }
 
+.sign-title-group {
+  min-width: 0;
+}
+
 .sign-title {
   margin: 0;
-  font-size: 1.35rem;
+  font-size: clamp(1.15rem, 3.2vw, 1.45rem);
   font-weight: 600;
+  overflow-wrap: break-word;
 }
 
 .sign-title-chinese {
   margin: 0.1rem 0 0;
-  font-size: 1.1rem;
+  font-size: clamp(0.98rem, 2.5vw, 1.12rem);
   font-weight: 500;
   line-height: 1.3;
   color: var(--wx-text-secondary);
@@ -194,7 +205,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  padding: 0.9rem 1rem;
+  padding: clamp(0.75rem, 2.2vw, 0.95rem) clamp(0.85rem, 2.5vw, 1rem);
   background: var(--wx-surface);
   border: 1px solid var(--wx-border-subtle);
   border-left: 4px solid var(--wx-green);
@@ -211,45 +222,32 @@
 
 .entry-text {
   margin: 0;
-  font-size: 1rem;
+  font-size: clamp(0.92rem, 2.2vw, 1rem);
 }
 
 .entry-quote {
   font-style: italic;
 }
 
-.action-btn {
-  padding: 0.6rem 1.1rem;
-  background: var(--wx-green-interactive);
-  color: #ffffff;
-  border: 1px solid var(--wx-green-interactive);
-  border-radius: var(--wx-radius-sm);
-  font: inherit;
-  font-size: 0.92rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+@media (max-width: 30rem) {
+  .horoscope-actions .action-btn:first-child {
+    flex: 1 1 100%;
+  }
+
+  .horoscope-actions .action-btn:not(:first-child) {
+    flex: 1 1 0;
+  }
 }
 
-.action-btn:hover:not(:disabled) {
-  background: var(--wx-green-hover);
-  border-color: var(--wx-green-hover);
-}
+@media (max-width: 28rem) {
+  .birth-input-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
 
-.action-btn-secondary {
-  background: var(--wx-btn-neutral);
-  color: var(--wx-text-primary);
-  border-color: var(--wx-border-btn);
-}
-
-.action-btn-secondary:hover:not(:disabled) {
-  background: var(--wx-btn-neutral-hover);
-  border-color: #999999;
-}
-
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 3px solid var(--wx-green-interactive);
-  outline-offset: 2px;
+  .birth-input-row .date-input,
+  .birth-input-row .action-btn {
+    flex: 0 0 auto;
+    width: 100%;
+  }
 }
