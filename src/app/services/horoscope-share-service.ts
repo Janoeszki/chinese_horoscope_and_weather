@@ -214,7 +214,7 @@ export class HoroscopeShareService {
 
     ctx.fillStyle = '#666666';
     ctx.font = `600 24px ${fontStack}`;
-    ctx.fillText('Chinese Horoscope & Weather', innerX, cardY + cardHeight - 60);
+    ctx.fillText('Storms & Dragons | Forecast & Fortune', innerX, cardY + cardHeight - 60);
 
     return new Promise<Blob | null>((resolve) => {
       canvas.toBlob((blob) => resolve(blob), 'image/png');
@@ -250,7 +250,7 @@ export class HoroscopeShareService {
     }
 
     const text = buildHoroscopeShareText(horoscope, entry);
-    const title = `${horoscope.element} ${horoscope.animal} | Chinese Horoscope`;
+    const title = `${horoscope.element} ${horoscope.animal} | Storms & Dragons`;
     const filename = buildShareCardFilename(horoscope);
 
     try {
@@ -295,7 +295,7 @@ export class HoroscopeShareService {
         const nav = this.document.defaultView?.navigator;
         try {
           await nav!.share({
-            title: `${horoscope.element} ${horoscope.animal} | Chinese Horoscope`,
+            title: `${horoscope.element} ${horoscope.animal} | Storms & Dragons`,
             text,
             files: [file],
           });

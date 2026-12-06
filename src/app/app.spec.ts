@@ -57,13 +57,25 @@ describe('App', () => {
     };
   }
 
-  it('should create the app and render title', async () => {
+  it('should create the app and render logo and branding', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
 
     expect(fixture.componentInstance).toBeTruthy();
-    expect(compiled.querySelector('h1')?.textContent).toContain('Chinese Horoscope & Weather');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Storms & Dragons');
+    expect(compiled.querySelector('.hero-subtitle')?.textContent).toContain('Forecast & Fortune');
+
+    const heroLogo = compiled.querySelector<HTMLImageElement>('img.hero-logo');
+    expect(heroLogo).toBeTruthy();
+    expect(heroLogo?.getAttribute('src')).toContain('images/storms-and-dragons-logo.png');
+    expect(heroLogo?.getAttribute('alt')).toBe('Storms & Dragons logo');
+
+    const footerLogo = compiled.querySelector<HTMLImageElement>('img.footer-logo');
+    expect(footerLogo).toBeTruthy();
+    expect(footerLogo?.getAttribute('src')).toContain('images/storms-and-dragons-mark.png');
+    expect(compiled.querySelector('.footer-note')?.textContent).toContain('Storms & Dragons');
+    expect(compiled.querySelector('.footer-note')?.textContent).toContain('Forecast & Fortune');
   });
 
   it('redirects root path to /weather, mounts Weather only, and sets active link and title', async () => {
@@ -85,7 +97,7 @@ describe('App', () => {
     expect(weatherLink?.getAttribute('aria-current')).toBe('page');
     expect(horoscopeLink?.classList.contains('is-active')).toBe(false);
     expect(horoscopeLink?.getAttribute('aria-current')).toBeNull();
-    expect(title.getTitle()).toBe('Weather | Chinese Horoscope & Weather');
+    expect(title.getTitle()).toBe('Weather | Storms & Dragons');
   });
 
   it('mounts Horoscope only on /horoscope and sets active link and title', async () => {
@@ -107,7 +119,7 @@ describe('App', () => {
     expect(horoscopeLink?.getAttribute('aria-current')).toBe('page');
     expect(weatherLink?.classList.contains('is-active')).toBe(false);
     expect(weatherLink?.getAttribute('aria-current')).toBeNull();
-    expect(title.getTitle()).toBe('Horoscope | Chinese Horoscope & Weather');
+    expect(title.getTitle()).toBe('Horoscope | Storms & Dragons');
   });
 
   it('switches between Horoscope and Weather when clicking the hero nav links', async () => {

@@ -8,12 +8,12 @@ export const routes: Routes = [
   },
   {
     path: 'weather',
-    title: 'Weather | Chinese Horoscope & Weather',
+    title: 'Weather | Storms & Dragons',
     loadComponent: () => import('./weather/weather').then((m) => m.Weather),
   },
   {
     path: 'horoscope',
-    title: 'Horoscope | Chinese Horoscope & Weather',
+    title: 'Horoscope | Storms & Dragons',
     loadComponent: () => import('./horoscope/horoscope').then((m) => m.Horoscope),
   },
   {

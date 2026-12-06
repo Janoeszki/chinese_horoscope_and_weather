@@ -3,20 +3,18 @@
     <div class="hero-arch" aria-hidden="true"></div>
     <div class="hero-content">
       <div class="hero-brand">
-        <svg class="hero-emblem" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
-          <path
-            fill="currentColor"
-            d="M17.5 6C10.04 6 4 11.15 4 17.5c0 3.55 1.9 6.72 4.86 8.83l-1.2 4.17 4.46-2.23c1.66.48 3.47.73 5.38.73.54 0 1.08-.02 1.6-.07A10.7 10.7 0 0 1 18 24.1C18 17.97 23.6 13 30.5 13c.17 0 .33.01.5.02C29.44 8.87 23.98 6 17.5 6Z"
-          />
-          <circle cx="13" cy="15.5" r="1.6" fill="#137740" />
-          <circle cx="21" cy="15.5" r="1.6" fill="#137740" />
-          <path
-            fill="currentColor"
-            d="M30.5 15C24.7 15 20 19.03 20 24c0 4.97 4.7 9 10.5 9 1.38 0 2.7-.23 3.91-.65l3.69 1.85-.98-3.42C39.48 29.11 41 26.7 41 24c0-4.97-4.7-9-10.5-9Z"
-          />
-          <circle cx="30.5" cy="24" r="3.2" fill="#137740" />
-        </svg>
-        <h1 class="app-title">{{ title() }}</h1>
+        <img
+          class="hero-logo"
+          ngSrc="images/storms-and-dragons-logo.png"
+          width="112"
+          height="112"
+          alt="Storms & Dragons logo"
+          priority
+        />
+        <div class="hero-brand-text">
+          <h1 class="app-title">{{ title() }}</h1>
+          <p class="hero-subtitle">{{ subtitle() }}</p>
+        </div>
       </div>
       <p class="hero-tagline">Live worldwide weather, local clocks, and your Chinese zodiac sign</p>
       <nav class="hero-nav" aria-label="Primary navigation">
@@ -67,6 +65,20 @@
       <span class="footer-sep" aria-hidden="true">|</span>
       <span>Chinese Zodiac &amp; Elements</span>
     </p>
-    <p class="footer-note">Chinese Horoscope &amp; Weather</p>
+    <div class="footer-brand">
+      <img
+        class="footer-logo"
+        ngSrc="images/storms-and-dragons-mark.png"
+        width="28"
+        height="28"
+        alt=""
+        aria-hidden="true"
+      />
+      <p class="footer-note">
+        <span class="footer-brand-name">{{ title() }}</span>
+        <span class="footer-sep" aria-hidden="true">|</span>
+        <span>{{ subtitle() }}</span>
+      </p>
+    </div>
   </footer>
 </div>
