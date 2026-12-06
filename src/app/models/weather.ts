@@ -78,6 +78,35 @@ export type MainWeatherCondition =
   | 'Thunderstorm'
   | 'Unknown';
 
+export type WeatherSymbolKey =
+  | 'clear'
+  | 'partly-cloudy'
+  | 'overcast'
+  | 'fog'
+  | 'drizzle'
+  | 'rain'
+  | 'snow'
+  | 'showers'
+  | 'thunderstorm'
+  | 'unknown';
+
+const WEATHER_SYMBOL_MAP: Record<MainWeatherCondition, WeatherSymbolKey> = {
+  Clear: 'clear',
+  'Partly cloudy': 'partly-cloudy',
+  Overcast: 'overcast',
+  Fog: 'fog',
+  Drizzle: 'drizzle',
+  Rain: 'rain',
+  Snow: 'snow',
+  Showers: 'showers',
+  Thunderstorm: 'thunderstorm',
+  Unknown: 'unknown',
+};
+
+export function getWeatherSymbolKey(condition: MainWeatherCondition): WeatherSymbolKey {
+  return WEATHER_SYMBOL_MAP[condition];
+}
+
 export interface WeatherCondition {
   readonly location: WeatherLocation;
   readonly main: MainWeatherCondition;

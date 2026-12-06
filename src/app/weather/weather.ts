@@ -1,8 +1,9 @@
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { WeatherService } from '../services/weather-service';
+import { WeatherSymbol } from './weather-symbol/weather-symbol';
 
 @Component({
-  imports: [],
+  imports: [WeatherSymbol],
   selector: 'app-weather',
   styleUrl: './weather.css',
   templateUrl: './weather.html',

@@ -1,0 +1,140 @@
+:host {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.weather-symbol {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s ease;
+}
+
+.weather-svg {
+  display: block;
+}
+
+.tone-sun {
+  fill: var(--symbol-sun);
+}
+
+.tone-sun-stroke {
+  stroke: var(--symbol-sun);
+}
+
+.tone-cloud {
+  fill: var(--symbol-cloud);
+}
+
+.tone-cloud-back {
+  fill: var(--symbol-cloud-back);
+}
+
+.tone-cloud-dark {
+  fill: var(--symbol-cloud-dark);
+}
+
+.tone-cloud-outline {
+  stroke: var(--symbol-cloud);
+}
+
+.tone-mist {
+  stroke: var(--symbol-mist);
+}
+
+.tone-rain {
+  stroke: var(--symbol-rain);
+}
+
+.tone-rain-heavy {
+  stroke: var(--symbol-rain-heavy);
+}
+
+.tone-snow {
+  stroke: var(--symbol-snow);
+}
+
+.tone-bolt {
+  fill: var(--symbol-bolt);
+}
+
+.tone-rain-storm {
+  stroke: var(--symbol-rain-storm);
+}
+
+.tone-unknown {
+  fill: var(--symbol-unknown);
+}
+
+.tone-unknown-stroke {
+  stroke: var(--symbol-unknown);
+}
+
+.symbol-clear {
+  background: #fff7db;
+  --symbol-sun: #c26a00;
+}
+
+.symbol-partly-cloudy {
+  background: #eef6ff;
+  --symbol-sun: #c26a00;
+  --symbol-cloud: #475569;
+}
+
+.symbol-overcast {
+  background: #eef1f5;
+  --symbol-cloud-back: #64748b;
+  --symbol-cloud: #475569;
+}
+
+.symbol-fog {
+  background: #edf2f7;
+  --symbol-cloud: #475569;
+  --symbol-mist: #64748b;
+}
+
+.symbol-drizzle {
+  background: #e8f4fc;
+  --symbol-cloud: #475569;
+  --symbol-rain: #0284c7;
+}
+
+.symbol-rain {
+  background: #e0f2fe;
+  --symbol-cloud-dark: #334155;
+  --symbol-rain-heavy: #0369a1;
+}
+
+.symbol-showers {
+  background: #e0f2fe;
+  --symbol-sun: #c26a00;
+  --symbol-cloud-dark: #334155;
+  --symbol-rain-heavy: #0369a1;
+}
+
+.symbol-snow {
+  background: #eef6ff;
+  --symbol-cloud: #475569;
+  --symbol-snow: #1d4ed8;
+}
+
+.symbol-thunderstorm {
+  background: #ede9fe;
+  --symbol-cloud-dark: #334155;
+  --symbol-bolt: #b45309;
+  --symbol-rain-storm: #4338ca;
+}
+
+.symbol-unknown {
+  background: #f1f5f9;
+  --symbol-cloud: #475569;
+  --symbol-unknown: #334155;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weather-symbol {
+    transition: none;
+  }
+}

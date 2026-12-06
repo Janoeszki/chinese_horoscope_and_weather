@@ -1,0 +1,151 @@
+<span
+  [class]="'weather-symbol ' + toneClass()"
+  [attr.data-symbol]="symbolKey()"
+  [attr.aria-hidden]="decorative() ? 'true' : null"
+  [attr.role]="decorative() ? null : 'img'"
+  [attr.aria-label]="decorative() ? null : condition()"
+>
+  <svg class="weather-svg" width="36" height="36" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    @switch (symbolKey()) {
+      @case ('clear') {
+        <circle class="tone-sun" cx="12" cy="12" r="4.5" />
+        <path
+          class="tone-sun-stroke"
+          stroke-width="2"
+          stroke-linecap="round"
+          fill="none"
+          d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.28 5.28l1.56 1.56M17.16 17.16l1.56 1.56M18.72 5.28l-1.56 1.56M6.84 17.16l-1.56 1.56"
+        />
+      }
+      @case ('partly-cloudy') {
+        <circle class="tone-sun" cx="16.5" cy="8.5" r="3" />
+        <path
+          class="tone-sun-stroke"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          fill="none"
+          d="M16.5 3.2v1.3M21.8 8.5h-1.3M20.25 4.75l-.92.92M12.75 4.75l.92.92M20.25 12.25l-.92-.92"
+        />
+        <path
+          class="tone-cloud"
+          d="M7.5 19h9a3.5 3.5 0 0 0 0-7h-.2a4.5 4.5 0 0 0-8.1-.9A4 4 0 0 0 7.5 19Z"
+        />
+      }
+      @case ('overcast') {
+        <path
+          class="tone-cloud-back"
+          d="M10.5 13.5h7a3 3 0 0 0 0-6h-.2a3.8 3.8 0 0 0-6.8-.7A3.4 3.4 0 0 0 10.5 13.5Z"
+        />
+        <path
+          class="tone-cloud"
+          d="M6.5 18.5h9a3.5 3.5 0 0 0 0-7h-.2a4.5 4.5 0 0 0-8.1-.9A4 4 0 0 0 6.5 18.5Z"
+        />
+      }
+      @case ('fog') {
+        <path
+          class="tone-cloud"
+          d="M7 13.5h9.5a3 3 0 0 0 0-6h-.2a4 4 0 0 0-7.2-.8A3.6 3.6 0 0 0 7 13.5Z"
+        />
+        <path
+          class="tone-mist"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          fill="none"
+          d="M4.5 16h13M6.5 18.75h12.5M5 21.5h10.5"
+        />
+      }
+      @case ('drizzle') {
+        <path
+          class="tone-cloud"
+          d="M7 13.5h9.5a3 3 0 0 0 0-6h-.2a4 4 0 0 0-7.2-.8A3.6 3.6 0 0 0 7 13.5Z"
+        />
+        <path
+          class="tone-rain"
+          stroke-width="2"
+          stroke-linecap="round"
+          fill="none"
+          d="M8.5 16.5v1.3M12.5 18.2v1.3M16 16.2v1.3"
+        />
+      }
+      @case ('rain') {
+        <path
+          class="tone-cloud-dark"
+          d="M7 13.5h9.5a3 3 0 0 0 0-6h-.2a4 4 0 0 0-7.2-.8A3.6 3.6 0 0 0 7 13.5Z"
+        />
+        <path
+          class="tone-rain-heavy"
+          stroke-width="2"
+          stroke-linecap="round"
+          fill="none"
+          d="M8.5 16.2l-1.3 3.6M12.5 16.2l-1.3 3.6M16.5 16.2l-1.3 3.6"
+        />
+      }
+      @case ('showers') {
+        <circle class="tone-sun" cx="17.2" cy="6.8" r="2.6" />
+        <path
+          class="tone-sun-stroke"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          fill="none"
+          d="M17.2 2.4v1.1M21.6 6.8h-1.1M20.3 3.7l-.8.8M14.1 3.7l.8.8"
+        />
+        <path
+          class="tone-cloud-dark"
+          d="M6.5 14h9a3 3 0 0 0 0-6h-.2a4 4 0 0 0-7.2-.8A3.6 3.6 0 0 0 6.5 14Z"
+        />
+        <path
+          class="tone-rain-heavy"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          fill="none"
+          d="M8 16.5l-1.2 3.3M12 16.5l-1.2 3.3M16 16.5l-1.2 3.3"
+        />
+      }
+      @case ('snow') {
+        <path
+          class="tone-cloud"
+          d="M7 13.5h9.5a3 3 0 0 0 0-6h-.2a4 4 0 0 0-7.2-.8A3.6 3.6 0 0 0 7 13.5Z"
+        />
+        <path
+          class="tone-snow"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          fill="none"
+          d="M8 15.8v3.4M6.5 16.65l3 1.7M9.5 16.65l-3 1.7M12.2 17.6v3.4M10.7 18.45l3 1.7M13.7 18.45l-3 1.7M16.2 15.5v3.4M14.7 16.35l3 1.7M17.7 16.35l-3 1.7"
+        />
+      }
+      @case ('thunderstorm') {
+        <path
+          class="tone-cloud-dark"
+          d="M7 13.5h9.5a3 3 0 0 0 0-6h-.2a4 4 0 0 0-7.2-.8A3.6 3.6 0 0 0 7 13.5Z"
+        />
+        <polygon class="tone-bolt" points="12.6,12 9.8,16.5 12.1,16.5 11.1,21.2 15,15.5 12.5,15.5" />
+        <path
+          class="tone-rain-storm"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          fill="none"
+          d="M7.8 16l-1 2.8M17.2 16l-1 2.8"
+        />
+      }
+      @default {
+        <path
+          class="tone-cloud-outline"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+          fill="none"
+          d="M7.5 18h9a3.5 3.5 0 0 0 0-7h-.2a4.5 4.5 0 0 0-8.1-.9A4 4 0 0 0 7.5 18Z"
+        />
+        <path
+          class="tone-unknown-stroke"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="none"
+          d="M10.4 11.8a1.75 1.75 0 0 1 3.35.6c0 1.05-1.65 1.3-1.65 2.35"
+        />
+        <circle class="tone-unknown" cx="12.1" cy="16.4" r="0.95" />
+      }
+    }
+  </svg>
+</span>
