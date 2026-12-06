@@ -51,6 +51,8 @@ export class WorldMap {
   private activeMarker: L.Marker | null = null;
   private presetLayer: L.LayerGroup | null = null;
   private lastLocalPing: MapCoordinates | null = null;
+  private resizeObserver: ResizeObserver | null = null;
+  private initFrameId: number | null = null;
 
   constructor() {
     afterNextRender(() => {
@@ -95,7 +97,7 @@ export class WorldMap {
 
     const map = L.map(container, {
       center: [initial.latitude, initial.longitude],
-      zoom: 4,
+      zoom: 3,
       minZoom: 2,
       maxZoom: 14,
       zoomControl: false,
@@ -144,6 +146,20 @@ export class WorldMap {
 
     this.map = map;
     this.syncPresetMarkers(this.presetLocations());
+
+    if (typeof requestAnimationFrame === 'function') {
+      this.initFrameId = requestAnimationFrame(() => {
+        this.initFrameId = null;
+        this.map?.invalidateSize({ animate: false });
+      });
+    }
+
+    if (typeof ResizeObserver === 'function') {
+      this.resizeObserver = new ResizeObserver(() => {
+        this.map?.invalidateSize({ animate: false });
+      });
+      this.resizeObserver.observe(container);
+    }
   }
 
   private syncSelectedLocation(location: WeatherLocation): void {
@@ -229,6 +245,14 @@ export class WorldMap {
   }
 
   private destroyMap(): void {
+    if (this.initFrameId !== null && typeof cancelAnimationFrame === 'function') {
+      cancelAnimationFrame(this.initFrameId);
+      this.initFrameId = null;
+    }
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+      this.resizeObserver = null;
+    }
     if (this.map) {
       this.map.remove();
       this.map = null;

@@ -1,3 +1,5 @@
+@import 'leaflet/dist/leaflet.css';
+
 :root {
   --wx-bg: #f7f7f7;
   --wx-surface: #ffffff;
@@ -65,8 +67,11 @@ body {
 }
 
 /* Leaflet ping marker and WCAG AA attribution contrast */
+.leaflet-container {
+  background: #e6f0f5;
+}
+
 .wx-map-ping-icon {
-  position: relative;
   background: transparent;
   border: 0;
 }
