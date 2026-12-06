@@ -19,8 +19,13 @@
         <h1 class="app-title">{{ title() }}</h1>
       </div>
       <p class="hero-tagline">Live worldwide weather, local clocks, and your Chinese zodiac sign</p>
-      <nav class="hero-nav" aria-label="Dashboard sections">
-        <a class="hero-circle-link" href="#weather-section">
+      <nav class="hero-nav" aria-label="Primary navigation">
+        <a
+          class="hero-circle-link"
+          routerLink="/weather"
+          routerLinkActive="is-active"
+          ariaCurrentWhenActive="page"
+        >
           <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <circle cx="12" cy="12" r="4.5" fill="currentColor" />
             <path
@@ -30,7 +35,12 @@
           </svg>
           <span>Weather</span>
         </a>
-        <a class="hero-circle-link" href="#horoscope-section">
+        <a
+          class="hero-circle-link"
+          routerLink="/horoscope"
+          routerLinkActive="is-active"
+          ariaCurrentWhenActive="page"
+        >
           <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path
               fill="currentColor"
@@ -44,11 +54,9 @@
   </header>
 
   <main class="app-shell">
-    <div class="dashboard-grid">
-      <app-weather id="weather-section" />
-      <app-horoscope id="horoscope-section" />
+    <div class="page-container">
+      <router-outlet />
     </div>
-    <router-outlet />
   </main>
 
   <footer class="app-footer">

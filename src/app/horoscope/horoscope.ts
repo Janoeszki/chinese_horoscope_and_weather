@@ -30,7 +30,9 @@ export class Horoscope {
   protected readonly minDate = MIN_HOROSCOPE_DATE;
   protected readonly maxDate = MAX_HOROSCOPE_DATE;
 
-  private readonly birthDateModel = signal({ birthDate: '' });
+  private readonly birthDateModel = signal({
+    birthDate: this.horoscopeService.horoscope()?.birthDate ?? '',
+  });
 
   protected readonly horoscopeForm = form(
     this.birthDateModel,

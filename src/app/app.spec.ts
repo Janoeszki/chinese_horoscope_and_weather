@@ -1,8 +1,11 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { Title } from '@angular/platform-browser';
+import { provideRouter, Router } from '@angular/router';
+import { App } from './app';
+import { routes } from './app.routes';
 import { WORLD_WEATHER_LOCATIONS } from './models/weather';
 import { WeatherService } from './services/weather-service';
-import { App } from './app';
 
 function createMockWeatherService() {
   return {
@@ -21,34 +24,113 @@ describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [{ provide: WeatherService, useValue: createMockWeatherService() }],
+      providers: [
+        provideRouter(routes),
+        { provide: WeatherService, useValue: createMockWeatherService() },
+      ],
     }).compileComponents();
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
+  function getNavLinks(compiled: HTMLElement) {
+    const links = Array.from(compiled.querySelectorAll<HTMLAnchorElement>('nav.hero-nav a'));
+    return {
+      weatherLink: links.find((link) => link.textContent?.trim() === 'Weather'),
+      horoscopeLink: links.find((link) => link.textContent?.trim() === 'Horoscope'),
+    };
+  }
 
-  it('should render title', async () => {
+  it('should create the app and render title', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(fixture.componentInstance).toBeTruthy();
     expect(compiled.querySelector('h1')?.textContent).toContain('Chinese Horoscope & Weather');
   });
 
-  it('should mount the weather component inside main', async () => {
+  it('redirects root path to /weather, mounts Weather only, and sets active link and title', async () => {
     const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    const title = TestBed.inject(Title);
+
+    await router.navigateByUrl('/');
+    fixture.detectChanges();
     await fixture.whenStable();
+
     const compiled = fixture.nativeElement as HTMLElement;
+    const { weatherLink, horoscopeLink } = getNavLinks(compiled);
+
+    expect(router.url).toBe('/weather');
     expect(compiled.querySelector('main app-weather')).toBeTruthy();
+    expect(compiled.querySelector('main app-horoscope')).toBeNull();
+    expect(weatherLink?.classList.contains('is-active')).toBe(true);
+    expect(weatherLink?.getAttribute('aria-current')).toBe('page');
+    expect(horoscopeLink?.classList.contains('is-active')).toBe(false);
+    expect(horoscopeLink?.getAttribute('aria-current')).toBeNull();
+    expect(title.getTitle()).toBe('Weather | Chinese Horoscope & Weather');
   });
 
-  it('should mount the horoscope component inside main', async () => {
+  it('mounts Horoscope only on /horoscope and sets active link and title', async () => {
     const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    const title = TestBed.inject(Title);
+
+    await router.navigateByUrl('/horoscope');
+    fixture.detectChanges();
     await fixture.whenStable();
+
     const compiled = fixture.nativeElement as HTMLElement;
+    const { weatherLink, horoscopeLink } = getNavLinks(compiled);
+
+    expect(router.url).toBe('/horoscope');
     expect(compiled.querySelector('main app-horoscope')).toBeTruthy();
+    expect(compiled.querySelector('main app-weather')).toBeNull();
+    expect(horoscopeLink?.classList.contains('is-active')).toBe(true);
+    expect(horoscopeLink?.getAttribute('aria-current')).toBe('page');
+    expect(weatherLink?.classList.contains('is-active')).toBe(false);
+    expect(weatherLink?.getAttribute('aria-current')).toBeNull();
+    expect(title.getTitle()).toBe('Horoscope | Chinese Horoscope & Weather');
+  });
+
+  it('switches between Horoscope and Weather when clicking the hero nav links', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+
+    await router.navigateByUrl('/');
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    const { weatherLink, horoscopeLink } = getNavLinks(compiled);
+
+    horoscopeLink?.click();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(router.url).toBe('/horoscope');
+      expect(compiled.querySelector('main app-horoscope')).toBeTruthy();
+      expect(compiled.querySelector('main app-weather')).toBeNull();
+    });
+
+    weatherLink?.click();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(router.url).toBe('/weather');
+      expect(compiled.querySelector('main app-weather')).toBeTruthy();
+      expect(compiled.querySelector('main app-horoscope')).toBeNull();
+    });
+  });
+
+  it('redirects unknown paths to /weather and mounts Weather', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+
+    await router.navigateByUrl('/unknown-page');
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(router.url).toBe('/weather');
+    expect(compiled.querySelector('main app-weather')).toBeTruthy();
+    expect(compiled.querySelector('main app-horoscope')).toBeNull();
   });
 });
