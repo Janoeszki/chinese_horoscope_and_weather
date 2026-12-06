@@ -22,6 +22,53 @@ export const CHINESE_ELEMENTS = ['Wood', 'Fire', 'Earth', 'Metal', 'Water'] as c
 
 export type ChineseElement = (typeof CHINESE_ELEMENTS)[number];
 
+export type HoroscopeAnimalSymbolKey =
+  | 'rat'
+  | 'ox'
+  | 'tiger'
+  | 'rabbit'
+  | 'dragon'
+  | 'snake'
+  | 'horse'
+  | 'goat'
+  | 'monkey'
+  | 'rooster'
+  | 'dog'
+  | 'pig';
+
+export type HoroscopeElementSymbolKey = 'wood' | 'fire' | 'earth' | 'metal' | 'water';
+
+export const CHINESE_ANIMAL_SYMBOL_KEYS: Readonly<Record<ChineseAnimal, HoroscopeAnimalSymbolKey>> = {
+  Rat: 'rat',
+  Ox: 'ox',
+  Tiger: 'tiger',
+  Rabbit: 'rabbit',
+  Dragon: 'dragon',
+  Snake: 'snake',
+  Horse: 'horse',
+  Goat: 'goat',
+  Monkey: 'monkey',
+  Rooster: 'rooster',
+  Dog: 'dog',
+  Pig: 'pig',
+};
+
+export const CHINESE_ELEMENT_SYMBOL_KEYS: Readonly<Record<ChineseElement, HoroscopeElementSymbolKey>> = {
+  Wood: 'wood',
+  Fire: 'fire',
+  Earth: 'earth',
+  Metal: 'metal',
+  Water: 'water',
+};
+
+export function getAnimalSymbolKey(animal: ChineseAnimal): HoroscopeAnimalSymbolKey {
+  return CHINESE_ANIMAL_SYMBOL_KEYS[animal];
+}
+
+export function getElementSymbolKey(element: ChineseElement): HoroscopeElementSymbolKey {
+  return CHINESE_ELEMENT_SYMBOL_KEYS[element];
+}
+
 export const CHINESE_ANIMAL_CHARACTERS: Readonly<Record<ChineseAnimal, string>> = {
   Rat: '鼠',
   Ox: '牛',

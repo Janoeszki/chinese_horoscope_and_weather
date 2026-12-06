@@ -8,11 +8,13 @@ import {
   parseIsoDate,
 } from '../models/horoscope';
 import { HoroscopeService } from '../services/horoscope-service';
+import { AnimalSymbol } from './animal-symbol/animal-symbol';
+import { ElementSymbol } from './element-symbol/element-symbol';
 import { HoroscopeDetails } from './horoscope-details/horoscope-details';
 import { HoroscopeShare } from './horoscope-share/horoscope-share';
 
 @Component({
-  imports: [FormRoot, FormField, HoroscopeDetails, HoroscopeShare],
+  imports: [FormRoot, FormField, AnimalSymbol, ElementSymbol, HoroscopeDetails, HoroscopeShare],
   selector: 'app-horoscope',
   styleUrl: './horoscope.css',
   templateUrl: './horoscope.html',

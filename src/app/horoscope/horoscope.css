@@ -5,19 +5,9 @@
   scroll-margin-top: 1.5rem;
 }
 
-.horoscope-card,
-.horoscope-header-text,
-.birth-form,
-.field-group,
-.select-field,
-.result-block,
-.sign-header,
-.entry-box {
+.horoscope-card {
   display: flex;
   flex-direction: column;
-}
-
-.horoscope-card {
   gap: 1.25rem;
   padding: 1.75rem;
   background: var(--wx-surface);
@@ -27,10 +17,15 @@
   color: var(--wx-text-primary);
 }
 
-.horoscope-header {
+.horoscope-header,
+.sign-identity {
   display: flex;
   align-items: center;
   gap: 0.85rem;
+}
+
+.sign-identity {
+  min-width: 0;
 }
 
 .card-icon-horoscope {
@@ -45,25 +40,22 @@
 }
 
 .horoscope-header-text {
+  display: flex;
+  flex-direction: column;
   gap: 0.2rem;
   min-width: 0;
 }
 
-.horoscope-heading,
-.sign-title {
-  margin: 0;
-  font-weight: 600;
-}
-
 .horoscope-heading {
+  margin: 0;
   font-size: 1.2rem;
+  font-weight: 600;
 }
 
 .horoscope-subtitle,
 .zodiac-year,
 .element-summary,
-.empty-prompt,
-.sign-title-chinese {
+.empty-prompt {
   margin: 0;
   font-size: 0.95rem;
   color: var(--wx-text-secondary);
@@ -71,8 +63,9 @@
 
 .birth-form,
 .field-group,
-.select-field,
-.entry-box {
+.select-field {
+  display: flex;
+  flex-direction: column;
   gap: 0.4rem;
 }
 
@@ -88,13 +81,10 @@
   gap: 0.75rem;
 }
 
-.date-input,
-.select-input,
-.element-badge,
-.trait-chip,
-.entry-box,
-.action-btn {
-  border-radius: var(--wx-radius-sm);
+.select-with-symbol {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .date-input,
@@ -104,9 +94,15 @@
   background: var(--wx-surface);
   color: var(--wx-text-primary);
   border: 1px solid var(--wx-border-control);
+  border-radius: var(--wx-radius-sm);
   font: inherit;
   font-size: 0.95rem;
   transition: border-color 0.15s ease;
+}
+
+.select-input {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .date-input:hover,
@@ -138,6 +134,8 @@
 }
 
 .result-block {
+  display: flex;
+  flex-direction: column;
   gap: 0.9rem;
   padding: 1.1rem 1.25rem;
   background: var(--wx-surface-subtle);
@@ -146,6 +144,8 @@
 }
 
 .sign-header {
+  display: flex;
+  flex-direction: column;
   gap: 0.25rem;
 }
 
@@ -154,56 +154,21 @@
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.75rem;
 }
 
 .sign-title {
+  margin: 0;
   font-size: 1.35rem;
-}
-
-.sign-title-chinese {
-  margin-top: 0.1rem;
-  font-size: 1.1rem;
-  font-weight: 500;
-  line-height: 1.3;
-}
-
-.element-badge {
-  display: inline-block;
-  padding: 0.2rem 0.65rem;
-  border: 1px solid #475569;
-  font-size: 0.82rem;
   font-weight: 600;
 }
 
-.element-badge-wood {
-  background: var(--wx-green-tint);
-  color: var(--wx-green-text);
-  border-color: var(--wx-green-interactive);
-}
-
-.element-badge-fire {
-  background: #fef2f2;
-  color: #991b1b;
-  border-color: #b91c1c;
-}
-
-.element-badge-earth {
-  background: #fffbeb;
-  color: #92400e;
-  border-color: #b45309;
-}
-
-.element-badge-metal {
-  background: #ededed;
-  color: #333333;
-  border-color: #666666;
-}
-
-.element-badge-water {
-  background: #eff6ff;
-  color: #1e40af;
-  border-color: #1d4ed8;
+.sign-title-chinese {
+  margin: 0.1rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--wx-text-secondary);
 }
 
 .trait-list {
@@ -220,15 +185,20 @@
   background: var(--wx-surface);
   color: var(--wx-text-primary);
   border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: var(--wx-radius-sm);
   font-size: 0.84rem;
   font-weight: 500;
 }
 
 .entry-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
   padding: 0.9rem 1rem;
   background: var(--wx-surface);
   border: 1px solid var(--wx-border-subtle);
   border-left: 4px solid var(--wx-green);
+  border-radius: var(--wx-radius-sm);
 }
 
 .entry-tag {
@@ -253,6 +223,7 @@
   background: var(--wx-green-interactive);
   color: #ffffff;
   border: 1px solid var(--wx-green-interactive);
+  border-radius: var(--wx-radius-sm);
   font: inherit;
   font-size: 0.92rem;
   font-weight: 500;

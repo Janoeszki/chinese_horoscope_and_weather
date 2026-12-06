@@ -41,30 +41,36 @@
   <div class="explorer-group" role="group" aria-label="Explore by animal and element">
     <div class="select-field">
       <label class="field-label" for="horoscope-animal">Animal</label>
-      <select
-        id="horoscope-animal"
-        class="select-input"
-        [value]="selectedAnimal()"
-        (change)="onAnimalChange($event)"
-      >
-        @for (animal of animals; track animal) {
-          <option [value]="animal">{{ animal }}</option>
-        }
-      </select>
+      <div class="select-with-symbol">
+        <app-animal-symbol [animal]="selectedAnimal()" [element]="selectedElement()" size="md" />
+        <select
+          id="horoscope-animal"
+          class="select-input"
+          [value]="selectedAnimal()"
+          (change)="onAnimalChange($event)"
+        >
+          @for (animal of animals; track animal) {
+            <option [value]="animal">{{ animal }}</option>
+          }
+        </select>
+      </div>
     </div>
 
     <div class="select-field">
       <label class="field-label" for="horoscope-element">Element</label>
-      <select
-        id="horoscope-element"
-        class="select-input"
-        [value]="selectedElement()"
-        (change)="onElementChange($event)"
-      >
-        @for (element of elements; track element) {
-          <option [value]="element">{{ element }}</option>
-        }
-      </select>
+      <div class="select-with-symbol">
+        <app-element-symbol [element]="selectedElement()" size="md" />
+        <select
+          id="horoscope-element"
+          class="select-input"
+          [value]="selectedElement()"
+          (change)="onElementChange($event)"
+        >
+          @for (element of elements; track element) {
+            <option [value]="element">{{ element }}</option>
+          }
+        </select>
+      </div>
     </div>
   </div>
 
@@ -72,11 +78,17 @@
     @if (horoscope(); as active) {
       <div class="sign-header">
         <div class="sign-title-row">
-          <div class="sign-title-group">
-            <h3 class="sign-title">{{ active.element }} {{ active.animal }}</h3>
-            <p class="sign-title-chinese" lang="zh-Hans">{{ active.chineseName }}</p>
+          <div class="sign-identity">
+            <app-animal-symbol [animal]="active.animal" [element]="active.element" size="lg" />
+            <div class="sign-title-group">
+              <h3 class="sign-title">{{ active.element }} {{ active.animal }}</h3>
+              <p class="sign-title-chinese" lang="zh-Hans">{{ active.chineseName }}</p>
+            </div>
           </div>
-          <span [class]="'element-badge ' + elementClass()">Element: {{ active.element }}</span>
+          <span [class]="'element-badge ' + elementClass()">
+            <app-element-symbol [element]="active.element" size="sm" />
+            <span>Element: {{ active.element }}</span>
+          </span>
         </div>
         @if (active.zodiacYear !== null) {
           <p class="zodiac-year">Chinese zodiac year: {{ active.zodiacYear }}</p>
