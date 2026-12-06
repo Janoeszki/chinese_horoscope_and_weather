@@ -72,7 +72,10 @@
     @if (horoscope(); as active) {
       <div class="sign-header">
         <div class="sign-title-row">
-          <h3 class="sign-title">{{ active.element }} {{ active.animal }}</h3>
+          <div class="sign-title-group">
+            <h3 class="sign-title">{{ active.element }} {{ active.animal }}</h3>
+            <p class="sign-title-chinese" lang="zh-Hans">{{ active.chineseName }}</p>
+          </div>
           <span [class]="'element-badge ' + elementClass()">Element: {{ active.element }}</span>
         </div>
         @if (active.zodiacYear !== null) {

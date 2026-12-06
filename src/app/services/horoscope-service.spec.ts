@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import {
   CHINESE_ANIMALS,
   CHINESE_ELEMENTS,
+  getChineseHoroscopeName,
   getEntriesForHoroscope,
 } from '../models/horoscope';
 import { HoroscopeService } from './horoscope-service';
@@ -34,6 +35,7 @@ describe('HoroscopeService', () => {
       zodiacYear: 2023,
       animal: 'Rabbit',
       element: 'Water',
+      chineseName: '水兔',
     });
 
     expect(service.setBirthDate('2024-02-10')).toBe(true);
@@ -42,6 +44,7 @@ describe('HoroscopeService', () => {
       zodiacYear: 2024,
       animal: 'Dragon',
       element: 'Wood',
+      chineseName: '木龙',
     });
 
     expect(service.setBirthDate('1984-02-02')).toBe(true);
@@ -50,6 +53,7 @@ describe('HoroscopeService', () => {
       zodiacYear: 1984,
       animal: 'Rat',
       element: 'Wood',
+      chineseName: '木鼠',
     });
 
     expect(service.setBirthDate('2026-02-17')).toBe(true);
@@ -58,6 +62,7 @@ describe('HoroscopeService', () => {
       zodiacYear: 2026,
       animal: 'Horse',
       element: 'Fire',
+      chineseName: '火马',
     });
   });
 
@@ -125,11 +130,26 @@ describe('HoroscopeService', () => {
     expect(horoscope?.zodiacYear).toBeNull();
     expect(horoscope?.animal).toBe('Snake');
     expect(horoscope?.element).toBe('Earth');
+    expect(horoscope?.chineseName).toBe('土蛇');
 
     const poolIds = getEntriesForHoroscope('Snake', 'Earth').map((entry) => entry.id);
     const entry = service.currentEntry();
     expect(entry).not.toBeNull();
     expect(poolIds).toContain(entry!.id);
+  });
+
+  it('maps Fire Ox and every element/animal combination to Simplified Chinese characters', () => {
+    expect(getChineseHoroscopeName('Fire', 'Ox')).toBe('火牛');
+
+    const names = new Set<string>();
+    for (const element of CHINESE_ELEMENTS) {
+      for (const animal of CHINESE_ANIMALS) {
+        const chineseName = getChineseHoroscopeName(element, animal);
+        expect(chineseName).toMatch(/^[\u4e00-\u9fff]{2}$/);
+        names.add(chineseName);
+      }
+    }
+    expect(names.size).toBe(60);
   });
 
   it('resets horoscope and entry to null on clear()', () => {

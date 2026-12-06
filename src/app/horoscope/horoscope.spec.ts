@@ -14,6 +14,7 @@ const SAMPLE_HOROSCOPE: ChineseHoroscope = {
   zodiacYear: 2024,
   animal: 'Dragon',
   element: 'Wood',
+  chineseName: '木龙',
   elementSummary: 'Wood adds growth, flexibility, and a cooperative outlook to your sign.',
   animalTraits: ['Ambitious', 'Charismatic', 'Visionary'],
   elementTraits: ['Growth-minded', 'Cooperative', 'Creative'],
@@ -85,6 +86,7 @@ describe('Horoscope', () => {
     expect(resultBlock?.getAttribute('aria-live')).toBe('polite');
     expect(el.querySelector('.empty-prompt')?.textContent).toContain('Enter your birth date above');
     expect(el.querySelector('.sign-title')).toBeNull();
+    expect(el.querySelector('.sign-title-chinese')).toBeNull();
     expect(el.querySelector('.entry-box')).toBeNull();
   });
 
@@ -145,6 +147,10 @@ describe('Horoscope', () => {
     fixture.detectChanges();
 
     expect(el.querySelector('.sign-title')?.textContent?.trim()).toBe('Wood Dragon');
+    const chineseTitle = el.querySelector('.sign-title-chinese');
+    expect(chineseTitle?.textContent?.trim()).toBe('木龙');
+    expect(chineseTitle?.getAttribute('lang')).toBe('zh-Hans');
+    expect(el.querySelector('.sign-title')?.nextElementSibling).toBe(chineseTitle);
     const badge = el.querySelector('.element-badge');
     expect(badge?.classList.contains('element-badge-wood')).toBe(true);
     expect(badge?.textContent?.trim()).toBe('Element: Wood');
@@ -221,6 +227,7 @@ describe('Horoscope', () => {
     expect(dateInput.value).toBe('');
     expect(el.querySelector('.empty-prompt')).toBeTruthy();
     expect(el.querySelector('.sign-title')).toBeNull();
+    expect(el.querySelector('.sign-title-chinese')).toBeNull();
   });
 
   it('toggles the share panel for an active horoscope and closes it on close or clear', () => {

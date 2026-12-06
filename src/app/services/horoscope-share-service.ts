@@ -148,7 +148,12 @@ export class HoroscopeShareService {
     ctx.fillStyle = '#191919';
     ctx.font = `700 68px ${fontStack}`;
     ctx.fillText(`${horoscope.element} ${horoscope.animal}`, innerX, cursorY);
-    cursorY += 86;
+    cursorY += 78;
+
+    ctx.fillStyle = '#565656';
+    ctx.font = `500 40px ${fontStack}`;
+    ctx.fillText(horoscope.chineseName, innerX, cursorY);
+    cursorY += 54;
 
     if (horoscope.zodiacYear !== null) {
       ctx.fillStyle = '#565656';
