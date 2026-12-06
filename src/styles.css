@@ -123,3 +123,45 @@ body {
   color: var(--wx-green-text) !important;
   text-decoration: underline;
 }
+
+/* Horoscope element badges */
+.element-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid #475569;
+  border-radius: var(--wx-radius-sm);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.element-badge-wood {
+  background: var(--wx-green-tint);
+  color: var(--wx-green-text);
+  border-color: var(--wx-green-interactive);
+}
+
+.element-badge-fire {
+  background: #fef2f2;
+  color: #991b1b;
+  border-color: #b91c1c;
+}
+
+.element-badge-earth {
+  background: #fffbeb;
+  color: #92400e;
+  border-color: #b45309;
+}
+
+.element-badge-metal {
+  background: #ededed;
+  color: #333333;
+  border-color: #666666;
+}
+
+.element-badge-water {
+  background: #eff6ff;
+  color: #1e40af;
+  border-color: #1d4ed8;
+}

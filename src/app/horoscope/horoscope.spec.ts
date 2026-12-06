@@ -163,9 +163,13 @@ describe('Horoscope', () => {
     expect(chineseTitle?.textContent?.trim()).toBe('木龙');
     expect(chineseTitle?.getAttribute('lang')).toBe('zh-Hans');
     expect(el.querySelector('.sign-title')?.nextElementSibling).toBe(chineseTitle);
+    const headerAnimalSymbol = el.querySelector('.sign-identity .animal-symbol');
+    expect(headerAnimalSymbol?.getAttribute('data-symbol')).toBe('dragon');
+    expect(headerAnimalSymbol?.getAttribute('data-element')).toBe('wood');
     const badge = el.querySelector('.element-badge');
     expect(badge?.classList.contains('element-badge-wood')).toBe(true);
     expect(badge?.textContent?.trim()).toBe('Element: Wood');
+    expect(badge?.querySelector('.element-symbol')?.getAttribute('data-symbol')).toBe('wood');
     expect(el.querySelector('.zodiac-year')?.textContent).toContain('2024');
     expect(el.querySelector('.element-summary')?.textContent).toContain(
       SAMPLE_HOROSCOPE.elementSummary,
@@ -203,23 +207,32 @@ describe('Horoscope', () => {
     expect(el.querySelector('p.entry-text')?.textContent?.trim()).toBe(SAMPLE_FEATURE_ENTRY.text);
   });
 
-  it('updates via manual animal and element selects', () => {
+  it('updates via manual animal and element selects and updates explorer symbols', () => {
     const fixture = createHoroscopeFixture();
     const el = fixture.nativeElement as HTMLElement;
     const animalSelect = el.querySelector('#horoscope-animal') as HTMLSelectElement;
     const elementSelect = el.querySelector('#horoscope-element') as HTMLSelectElement;
+    const explorerAnimalSymbol = el.querySelector('.explorer-group .animal-symbol');
+    const explorerElementSymbol = el.querySelector('.explorer-group .element-symbol');
+
+    expect(explorerAnimalSymbol?.getAttribute('data-symbol')).toBe('rat');
+    expect(explorerElementSymbol?.getAttribute('data-symbol')).toBe('wood');
 
     animalSelect.value = 'Tiger';
     animalSelect.dispatchEvent(new Event('change', { bubbles: true }));
     fixture.detectChanges();
 
     expect(mockService.selectSign).toHaveBeenCalledWith('Tiger', 'Wood');
+    expect(explorerAnimalSymbol?.getAttribute('data-symbol')).toBe('tiger');
+    expect(explorerAnimalSymbol?.getAttribute('data-element')).toBe('wood');
 
     elementSelect.value = 'Fire';
     elementSelect.dispatchEvent(new Event('change', { bubbles: true }));
     fixture.detectChanges();
 
     expect(mockService.selectSign).toHaveBeenCalledWith('Tiger', 'Fire');
+    expect(explorerElementSymbol?.getAttribute('data-symbol')).toBe('fire');
+    expect(explorerAnimalSymbol?.getAttribute('data-element')).toBe('fire');
   });
 
   it('clears active horoscope and birth date input when Clear is clicked', () => {
