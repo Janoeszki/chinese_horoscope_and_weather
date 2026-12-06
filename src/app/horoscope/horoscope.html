@@ -11,7 +11,7 @@
     <div class="horoscope-header-text">
       <h2 id="horoscope-heading" class="horoscope-heading">Chinese Horoscope</h2>
       <p class="horoscope-subtitle">
-        Find your zodiac animal, element, and a random quote or feature.
+        Find your zodiac animal, element, matches, famous peers, and a random quote or feature.
       </p>
     </div>
   </header>
@@ -136,6 +136,8 @@
           (closed)="closeSharePanel()"
         />
       }
+
+      <app-horoscope-details [horoscope]="active" />
     } @else {
       <p class="empty-prompt">
         Enter your birth date above, or pick an animal and element to explore.

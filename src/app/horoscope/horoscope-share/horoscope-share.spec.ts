@@ -13,6 +13,15 @@ const SAMPLE_HOROSCOPE: ChineseHoroscope = {
   elementSummary: 'Wood adds growth, flexibility, and a cooperative outlook to your sign.',
   animalTraits: ['Ambitious', 'Charismatic', 'Visionary'],
   elementTraits: ['Growth-minded', 'Cooperative', 'Creative'],
+  matches: {
+    jobs: ['Creative director', 'Architect', 'Executive leader', 'Urban planner', 'Educator'],
+    friends: ['Rat', 'Monkey', 'Rabbit'],
+    romantic: ['Rooster', 'Rat', 'Monkey'],
+    hobbies: ['Public speaking', 'Sailing', 'Screenwriting', 'Bonsai care', 'Language learning'],
+  },
+  famousPeople: [
+    { name: 'Keanu Reeves', birthDate: '1964-09-02', birthYear: 1964, role: 'Actor' },
+  ],
 };
 
 const OTHER_HOROSCOPE: ChineseHoroscope = {
@@ -24,6 +33,15 @@ const OTHER_HOROSCOPE: ChineseHoroscope = {
   elementSummary: 'Fire brings warmth, enthusiasm, and bold initiative to your sign.',
   animalTraits: ['Energetic', 'Independent', 'Warm'],
   elementTraits: ['Passionate', 'Bold', 'Expressive'],
+  matches: {
+    jobs: ['Travel journalist', 'Event producer', 'Athletic coach', 'Brand storyteller', 'Stage director'],
+    friends: ['Tiger', 'Dog', 'Snake'],
+    romantic: ['Goat', 'Tiger', 'Dog'],
+    hobbies: ['Cycling', 'Road trips', 'Improvisational comedy', 'Salsa dancing', 'Live concerts'],
+  },
+  famousPeople: [
+    { name: 'Halle Berry', birthDate: '1966-08-14', birthYear: 1966, role: 'Actress' },
+  ],
 };
 
 const SAMPLE_ENTRY: HoroscopeEntry = {

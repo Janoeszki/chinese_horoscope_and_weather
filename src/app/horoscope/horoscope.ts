@@ -8,10 +8,11 @@ import {
   parseIsoDate,
 } from '../models/horoscope';
 import { HoroscopeService } from '../services/horoscope-service';
+import { HoroscopeDetails } from './horoscope-details/horoscope-details';
 import { HoroscopeShare } from './horoscope-share/horoscope-share';
 
 @Component({
-  imports: [FormRoot, FormField, HoroscopeShare],
+  imports: [FormRoot, FormField, HoroscopeDetails, HoroscopeShare],
   selector: 'app-horoscope',
   styleUrl: './horoscope.css',
   templateUrl: './horoscope.html',

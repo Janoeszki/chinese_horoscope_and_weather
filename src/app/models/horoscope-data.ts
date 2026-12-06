@@ -4,6 +4,10 @@ export const ANIMAL_PROFILES: Readonly<Record<ChineseAnimal, AnimalProfile>> = {
   Rat: {
     animal: 'Rat',
     traits: ['Quick-witted', 'Resourceful', 'Observant'],
+    jobMatches: ['Product strategist', 'Financial analyst', 'Investigative journalist'],
+    friendMatches: ['Dragon', 'Monkey', 'Pig'],
+    romanticMatches: ['Ox', 'Dragon', 'Monkey'],
+    hobbyMatches: ['Chess', 'Escape rooms', 'Trivia nights'],
     entries: [
       {
         id: 'rat-quote-1',
@@ -34,6 +38,10 @@ export const ANIMAL_PROFILES: Readonly<Record<ChineseAnimal, AnimalProfile>> = {
   Ox: {
     animal: 'Ox',
     traits: ['Steady', 'Dependable', 'Patient'],
+    jobMatches: ['Civil engineer', 'Operations manager', 'Accountant'],
+    friendMatches: ['Snake', 'Rooster', 'Pig'],
+    romanticMatches: ['Rat', 'Snake', 'Rooster'],
+    hobbyMatches: ['Woodworking', 'Baking sourdough', 'Long-distance hiking'],
     entries: [
       {
         id: 'ox-quote-1',
@@ -64,6 +72,10 @@ export const ANIMAL_PROFILES: Readonly<Record<ChineseAnimal, AnimalProfile>> = {
   Tiger: {
     animal: 'Tiger',
     traits: ['Brave', 'Decisive', 'Magnetic'],
+    jobMatches: ['Startup founder', 'Emergency responder', 'Trial attorney'],
+    friendMatches: ['Horse', 'Dog', 'Rabbit'],
+    romanticMatches: ['Pig', 'Horse', 'Dog'],
+    hobbyMatches: ['Rock climbing', 'Martial arts', 'Trail running'],
     entries: [
       {
         id: 'tiger-quote-1',
@@ -94,6 +106,10 @@ export const ANIMAL_PROFILES: Readonly<Record<ChineseAnimal, AnimalProfile>> = {
   Rabbit: {
     animal: 'Rabbit',
     traits: ['Gentle', 'Perceptive', 'Tactful'],
+    jobMatches: ['Diplomat', 'Interior designer', 'Therapist'],
+    friendMatches: ['Goat', 'Pig', 'Tiger'],
+    romanticMatches: ['Dog', 'Goat', 'Pig'],
+    hobbyMatches: ['Calligraphy', 'Tea tasting', 'Botanical sketching'],
     entries: [
       {
         id: 'rabbit-quote-1',
@@ -124,6 +140,10 @@ export const ANIMAL_PROFILES: Readonly<Record<ChineseAnimal, AnimalProfile>> = {
   Dragon: {
     animal: 'Dragon',
     traits: ['Ambitious', 'Charismatic', 'Visionary'],
+    jobMatches: ['Creative director', 'Architect', 'Executive leader'],
+    friendMatches: ['Rat', 'Monkey', 'Rabbit'],
+    romanticMatches: ['Rooster', 'Rat', 'Monkey'],
+    hobbyMatches: ['Public speaking', 'Sailing', 'Screenwriting'],
     entries: [
       {
         id: 'dragon-quote-1',
@@ -154,6 +174,10 @@ export const ANIMAL_PROFILES: Readonly<Record<ChineseAnimal, AnimalProfile>> = {
   Snake: {
     animal: 'Snake',
     traits: ['Insightful', 'Composed', 'Strategic'],
+    jobMatches: ['Research scientist', 'Management consultant', 'Data analyst'],
+    friendMatches: ['Ox', 'Rooster', 'Horse'],
+    romanticMatches: ['Monkey', 'Ox', 'Rooster'],
+    hobbyMatches: ['Stargazing', 'Mystery novels', 'Macro photography'],
     entries: [
       {
         id: 'snake-quote-1',
@@ -184,6 +208,10 @@ export const ANIMAL_PROFILES: Readonly<Record<ChineseAnimal, AnimalProfile>> = {
   Horse: {
     animal: 'Horse',
     traits: ['Energetic', 'Independent', 'Warm'],
+    jobMatches: ['Travel journalist', 'Event producer', 'Athletic coach'],
+    friendMatches: ['Tiger', 'Dog', 'Snake'],
+    romanticMatches: ['Goat', 'Tiger', 'Dog'],
+    hobbyMatches: ['Cycling', 'Road trips', 'Improvisational comedy'],
     entries: [
       {
         id: 'horse-quote-1',
@@ -214,6 +242,10 @@ export const ANIMAL_PROFILES: Readonly<Record<ChineseAnimal, AnimalProfile>> = {
   Goat: {
     animal: 'Goat',
     traits: ['Creative', 'Empathetic', 'Harmonious'],
+    jobMatches: ['Illustrator', 'Landscape designer', 'Pediatric nurse'],
+    friendMatches: ['Rabbit', 'Pig', 'Snake'],
+    romanticMatches: ['Horse', 'Rabbit', 'Pig'],
+    hobbyMatches: ['Watercolor painting', 'Ceramics', 'Acoustic music'],
     entries: [
       {
         id: 'goat-quote-1',
@@ -244,6 +276,10 @@ export const ANIMAL_PROFILES: Readonly<Record<ChineseAnimal, AnimalProfile>> = {
   Monkey: {
     animal: 'Monkey',
     traits: ['Clever', 'Playful', 'Inventive'],
+    jobMatches: ['Software engineer', 'Game designer', 'Marketing strategist'],
+    friendMatches: ['Rat', 'Dragon', 'Rooster'],
+    romanticMatches: ['Snake', 'Rat', 'Dragon'],
+    hobbyMatches: ['Board games', 'DIY electronics', 'Stand-up comedy'],
     entries: [
       {
         id: 'monkey-quote-1',
@@ -274,6 +310,10 @@ export const ANIMAL_PROFILES: Readonly<Record<ChineseAnimal, AnimalProfile>> = {
   Rooster: {
     animal: 'Rooster',
     traits: ['Observant', 'Candid', 'Organized'],
+    jobMatches: ['Quality auditor', 'Surgeon', 'Technical editor'],
+    friendMatches: ['Ox', 'Snake', 'Monkey'],
+    romanticMatches: ['Dragon', 'Ox', 'Snake'],
+    hobbyMatches: ['Watchmaking', 'Birdwatching', 'Model building'],
     entries: [
       {
         id: 'rooster-quote-1',
@@ -304,6 +344,10 @@ export const ANIMAL_PROFILES: Readonly<Record<ChineseAnimal, AnimalProfile>> = {
   Dog: {
     animal: 'Dog',
     traits: ['Loyal', 'Sincere', 'Protective'],
+    jobMatches: ['Public defender', 'Community organizer', 'Veterinarian'],
+    friendMatches: ['Tiger', 'Horse', 'Rooster'],
+    romanticMatches: ['Rabbit', 'Tiger', 'Horse'],
+    hobbyMatches: ['Volunteering', 'Team sports', 'Camping'],
     entries: [
       {
         id: 'dog-quote-1',
@@ -334,6 +378,10 @@ export const ANIMAL_PROFILES: Readonly<Record<ChineseAnimal, AnimalProfile>> = {
   Pig: {
     animal: 'Pig',
     traits: ['Generous', 'Warm-hearted', 'Sincere'],
+    jobMatches: ['Hospitality director', 'Chef', 'Humanitarian coordinator'],
+    friendMatches: ['Rabbit', 'Goat', 'Rat'],
+    romanticMatches: ['Tiger', 'Rabbit', 'Goat'],
+    hobbyMatches: ['Home cooking', 'Gardening', 'Film clubs'],
     entries: [
       {
         id: 'pig-quote-1',
@@ -368,6 +416,8 @@ export const ELEMENT_PROFILES: Readonly<Record<ChineseElement, ElementProfile>> 
     element: 'Wood',
     summary: 'Wood adds growth, flexibility, and a cooperative outlook to your sign.',
     traits: ['Growth-minded', 'Cooperative', 'Creative'],
+    jobMatches: ['Urban planner', 'Educator'],
+    hobbyMatches: ['Bonsai care', 'Language learning'],
     entries: [
       {
         id: 'wood-quote-1',
@@ -399,6 +449,8 @@ export const ELEMENT_PROFILES: Readonly<Record<ChineseElement, ElementProfile>> 
     element: 'Fire',
     summary: 'Fire brings passion, warmth, and visible drive to your sign.',
     traits: ['Passionate', 'Expressive', 'Dynamic'],
+    jobMatches: ['Brand storyteller', 'Stage director'],
+    hobbyMatches: ['Salsa dancing', 'Live concerts'],
     entries: [
       {
         id: 'fire-quote-1',
@@ -430,6 +482,8 @@ export const ELEMENT_PROFILES: Readonly<Record<ChineseElement, ElementProfile>> 
     element: 'Earth',
     summary: 'Earth grounds your sign with balance, realism, and steady care.',
     traits: ['Grounded', 'Practical', 'Supportive'],
+    jobMatches: ['Project coordinator', 'Supply chain lead'],
+    hobbyMatches: ['Terrarium building', 'Foraging walks'],
     entries: [
       {
         id: 'earth-quote-1',
@@ -461,6 +515,8 @@ export const ELEMENT_PROFILES: Readonly<Record<ChineseElement, ElementProfile>> 
     element: 'Metal',
     summary: 'Metal sharpens your sign with discipline, clarity, and resolve.',
     traits: ['Focused', 'Principled', 'Resilient'],
+    jobMatches: ['Systems architect', 'Compliance specialist'],
+    hobbyMatches: ['Fencing', 'Minimalist photography'],
     entries: [
       {
         id: 'metal-quote-1',
@@ -492,6 +548,8 @@ export const ELEMENT_PROFILES: Readonly<Record<ChineseElement, ElementProfile>> 
     element: 'Water',
     summary: 'Water deepens your sign with intuition, reflection, and adaptability.',
     traits: ['Intuitive', 'Adaptable', 'Reflective'],
+    jobMatches: ['Policy advisor', 'UX researcher'],
+    hobbyMatches: ['Swimming', 'Journaling'],
     entries: [
       {
         id: 'water-quote-1',

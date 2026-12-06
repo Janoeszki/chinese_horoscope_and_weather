@@ -1,0 +1,143 @@
+.horoscope-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--wx-border-subtle);
+}
+
+.details-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.details-heading {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--wx-text-primary);
+}
+
+.details-subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--wx-text-secondary);
+}
+
+.matches-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+@media (max-width: 28rem) {
+  .matches-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.match-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.75rem;
+  background: var(--wx-surface);
+  border: 1px solid var(--wx-border-subtle);
+  border-radius: var(--wx-radius-md);
+}
+
+.match-title {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--wx-green-text);
+}
+
+.match-icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex-shrink: 0;
+}
+
+.match-list,
+.famous-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.match-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.match-chip {
+  padding: 0.18rem 0.55rem;
+  background: var(--wx-surface-subtle);
+  color: var(--wx-text-primary);
+  border: 1px solid var(--wx-border-subtle);
+  border-radius: var(--wx-radius-sm);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.match-chip-sign {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.match-hanzi {
+  color: var(--wx-text-secondary);
+  font-size: 0.82rem;
+}
+
+.famous-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.famous-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  background: var(--wx-surface);
+  border: 1px solid var(--wx-border-subtle);
+  border-radius: var(--wx-radius-md);
+}
+
+.famous-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.famous-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--wx-text-primary);
+}
+
+.famous-role {
+  font-size: 0.82rem;
+  color: var(--wx-text-secondary);
+}
+
+.famous-year {
+  flex-shrink: 0;
+  padding: 0.15rem 0.55rem;
+  background: var(--wx-green-tint);
+  color: var(--wx-green-text);
+  border-radius: var(--wx-radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
