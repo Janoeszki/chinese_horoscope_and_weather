@@ -33,6 +33,7 @@
         <ul class="match-list" aria-label="Friend matches">
           @for (animal of horoscope().matches.friends; track $index) {
             <li class="match-chip match-chip-sign">
+              <app-animal-symbol [animal]="animal" size="xs" />
               <span>{{ animal }}</span>
               <span class="match-hanzi" lang="zh-Hans">{{ animalCharacters[animal] }}</span>
             </li>
@@ -53,6 +54,7 @@
         <ul class="match-list" aria-label="Romantic matches">
           @for (animal of horoscope().matches.romantic; track $index) {
             <li class="match-chip match-chip-sign">
+              <app-animal-symbol [animal]="animal" size="xs" />
               <span>{{ animal }}</span>
               <span class="match-hanzi" lang="zh-Hans">{{ animalCharacters[animal] }}</span>
             </li>

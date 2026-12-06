@@ -85,6 +85,11 @@ describe('HoroscopeDetails', () => {
     expect(hanziBadges).toHaveLength(6);
     expect(hanziBadges[0]?.textContent?.trim()).toBe('鼠');
 
+    const matchSymbols = Array.from(el.querySelectorAll('.match-chip-sign .animal-symbol')).map(
+      (node) => node.getAttribute('data-symbol'),
+    );
+    expect(matchSymbols).toEqual(['rat', 'monkey', 'rabbit', 'rooster', 'rat', 'monkey']);
+
     const hobbyItems = Array.from(el.querySelectorAll('ul[aria-label="Hobby matches"] li')).map(
       (li) => li.textContent?.trim(),
     );
