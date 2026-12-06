@@ -18,6 +18,17 @@ const SAMPLE_HOROSCOPE: ChineseHoroscope = {
   elementSummary: 'Wood adds growth, flexibility, and a cooperative outlook to your sign.',
   animalTraits: ['Ambitious', 'Charismatic', 'Visionary'],
   elementTraits: ['Growth-minded', 'Cooperative', 'Creative'],
+  matches: {
+    jobs: ['Creative director', 'Architect', 'Executive leader', 'Urban planner', 'Educator'],
+    friends: ['Rat', 'Monkey', 'Rabbit'],
+    romantic: ['Rooster', 'Rat', 'Monkey'],
+    hobbies: ['Public speaking', 'Sailing', 'Screenwriting', 'Bonsai care', 'Language learning'],
+  },
+  famousPeople: [
+    { name: 'Keanu Reeves', birthDate: '1964-09-02', birthYear: 1964, role: 'Actor' },
+    { name: 'Sandra Bullock', birthDate: '1964-07-26', birthYear: 1964, role: 'Actress' },
+    { name: 'Salvador Dalí', birthDate: '1904-05-11', birthYear: 1904, role: 'Artist' },
+  ],
 };
 
 const SAMPLE_QUOTE_ENTRY: HoroscopeEntry = {
@@ -88,6 +99,7 @@ describe('Horoscope', () => {
     expect(el.querySelector('.sign-title')).toBeNull();
     expect(el.querySelector('.sign-title-chinese')).toBeNull();
     expect(el.querySelector('.entry-box')).toBeNull();
+    expect(el.querySelector('app-horoscope-details')).toBeNull();
   });
 
   it('shows a required validation alert when submitting an empty birth date', async () => {
@@ -163,6 +175,11 @@ describe('Horoscope', () => {
     expect(el.querySelector('blockquote.entry-quote')?.textContent?.trim()).toBe(
       SAMPLE_QUOTE_ENTRY.text,
     );
+
+    const detailsEl = el.querySelector('app-horoscope-details');
+    expect(detailsEl).toBeTruthy();
+    expect(detailsEl?.querySelectorAll('.match-card')).toHaveLength(4);
+    expect(detailsEl?.textContent).toContain('Keanu Reeves');
   });
 
   it('cycles random quote or feature when clicking New quote or feature', () => {
@@ -228,6 +245,7 @@ describe('Horoscope', () => {
     expect(el.querySelector('.empty-prompt')).toBeTruthy();
     expect(el.querySelector('.sign-title')).toBeNull();
     expect(el.querySelector('.sign-title-chinese')).toBeNull();
+    expect(el.querySelector('app-horoscope-details')).toBeNull();
   });
 
   it('toggles the share panel for an active horoscope and closes it on close or clear', () => {

@@ -1,4 +1,5 @@
 import { ANIMAL_PROFILES, ELEMENT_PROFILES } from './horoscope-data';
+import { FAMOUS_PEOPLE_BY_SIGN } from './horoscope-famous-people';
 
 export const CHINESE_ANIMALS = [
   'Rat',
@@ -58,9 +59,27 @@ export interface HoroscopeEntry {
   readonly text: string;
 }
 
+export interface FamousPerson {
+  readonly name: string;
+  readonly birthDate: string;
+  readonly birthYear: number;
+  readonly role: string;
+}
+
+export interface HoroscopeMatches {
+  readonly jobs: readonly string[];
+  readonly friends: readonly ChineseAnimal[];
+  readonly romantic: readonly ChineseAnimal[];
+  readonly hobbies: readonly string[];
+}
+
 export interface AnimalProfile {
   readonly animal: ChineseAnimal;
   readonly traits: readonly string[];
+  readonly jobMatches: readonly string[];
+  readonly friendMatches: readonly ChineseAnimal[];
+  readonly romanticMatches: readonly ChineseAnimal[];
+  readonly hobbyMatches: readonly string[];
   readonly entries: readonly HoroscopeEntry[];
 }
 
@@ -68,6 +87,8 @@ export interface ElementProfile {
   readonly element: ChineseElement;
   readonly summary: string;
   readonly traits: readonly string[];
+  readonly jobMatches: readonly string[];
+  readonly hobbyMatches: readonly string[];
   readonly entries: readonly HoroscopeEntry[];
 }
 
@@ -80,6 +101,8 @@ export interface ChineseHoroscope {
   readonly elementSummary: string;
   readonly animalTraits: readonly string[];
   readonly elementTraits: readonly string[];
+  readonly matches: HoroscopeMatches;
+  readonly famousPeople: readonly FamousPerson[];
 }
 
 export const MIN_HOROSCOPE_YEAR = 1900;
@@ -348,6 +371,28 @@ export function getElementForZodiacYear(zodiacYear: number): ChineseElement {
   return CHINESE_ELEMENTS[Math.floor(stemIndex / 2)];
 }
 
+export function getMatchesForHoroscope(
+  animal: ChineseAnimal,
+  element: ChineseElement,
+): HoroscopeMatches {
+  const animalProfile = ANIMAL_PROFILES[animal];
+  const elementProfile = ELEMENT_PROFILES[element];
+
+  return {
+    jobs: Array.from(new Set([...animalProfile.jobMatches, ...elementProfile.jobMatches])),
+    friends: animalProfile.friendMatches,
+    romantic: animalProfile.romanticMatches,
+    hobbies: Array.from(new Set([...animalProfile.hobbyMatches, ...elementProfile.hobbyMatches])),
+  };
+}
+
+export function getFamousPeopleForHoroscope(
+  element: ChineseElement,
+  animal: ChineseAnimal,
+): readonly FamousPerson[] {
+  return FAMOUS_PEOPLE_BY_SIGN[element][animal];
+}
+
 export function resolveHoroscopeByBirthDate(birthDate: string): ChineseHoroscope | null {
   const zodiacYear = getChineseZodiacYear(birthDate);
   if (zodiacYear === null) {
@@ -368,6 +413,8 @@ export function resolveHoroscopeByBirthDate(birthDate: string): ChineseHoroscope
     elementSummary: elementProfile.summary,
     animalTraits: animalProfile.traits,
     elementTraits: elementProfile.traits,
+    matches: getMatchesForHoroscope(animal, element),
+    famousPeople: getFamousPeopleForHoroscope(element, animal),
   };
 }
 
@@ -387,6 +434,8 @@ export function resolveHoroscopeBySelection(
     elementSummary: elementProfile.summary,
     animalTraits: animalProfile.traits,
     elementTraits: elementProfile.traits,
+    matches: getMatchesForHoroscope(animal, element),
+    famousPeople: getFamousPeopleForHoroscope(element, animal),
   };
 }
 

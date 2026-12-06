@@ -4,6 +4,7 @@ import {
   CHINESE_ELEMENTS,
   getChineseHoroscopeName,
   getEntriesForHoroscope,
+  resolveHoroscopeByBirthDate,
 } from '../models/horoscope';
 import { HoroscopeService } from './horoscope-service';
 
@@ -160,5 +161,62 @@ describe('HoroscopeService', () => {
     service.clear();
     expect(service.horoscope()).toBeNull();
     expect(service.currentEntry()).toBeNull();
+  });
+
+  it('populates matches and famous people for both birth date and manual sign selection', () => {
+    expect(service.setBirthDate('2024-06-15')).toBe(true);
+    const byDate = service.horoscope();
+    expect(byDate?.matches.jobs).toHaveLength(5);
+    expect(byDate?.matches.friends).toEqual(['Rat', 'Monkey', 'Rabbit']);
+    expect(byDate?.matches.romantic).toEqual(['Rooster', 'Rat', 'Monkey']);
+    expect(byDate?.matches.hobbies).toHaveLength(5);
+    expect(byDate?.famousPeople.some((person) => person.name === 'Keanu Reeves')).toBe(true);
+
+    service.selectSign('Rooster', 'Metal');
+    const bySelection = service.horoscope();
+    expect(bySelection?.matches.jobs).toHaveLength(5);
+    expect(bySelection?.matches.friends).toEqual(['Ox', 'Snake', 'Monkey']);
+    expect(bySelection?.matches.romantic).toEqual(['Dragon', 'Ox', 'Snake']);
+    expect(bySelection?.matches.hobbies).toHaveLength(5);
+    expect(bySelection?.famousPeople.some((person) => person.name === 'Beyoncé')).toBe(true);
+  });
+
+  it('provides valid matches and birth-date-verified famous people for all 60 element and animal pairs', () => {
+    for (const element of CHINESE_ELEMENTS) {
+      for (const animal of CHINESE_ANIMALS) {
+        service.selectSign(animal, element);
+        const active = service.horoscope();
+        expect(active).not.toBeNull();
+
+        const { matches, famousPeople } = active!;
+        expect(matches.jobs).toHaveLength(5);
+        expect(new Set(matches.jobs).size).toBe(5);
+        expect(matches.jobs.every((job) => job.trim().length > 0)).toBe(true);
+
+        expect(matches.hobbies).toHaveLength(5);
+        expect(new Set(matches.hobbies).size).toBe(5);
+        expect(matches.hobbies.every((hobby) => hobby.trim().length > 0)).toBe(true);
+
+        expect(matches.friends).toHaveLength(3);
+        expect(new Set(matches.friends).size).toBe(3);
+        expect(matches.friends).not.toContain(animal);
+
+        expect(matches.romantic).toHaveLength(3);
+        expect(new Set(matches.romantic).size).toBe(3);
+        expect(matches.romantic).not.toContain(animal);
+
+        expect(famousPeople.length).toBeGreaterThanOrEqual(3);
+        for (const person of famousPeople) {
+          expect(person.name.trim().length).toBeGreaterThan(0);
+          expect(person.role.trim().length).toBeGreaterThan(0);
+          expect(person.birthYear).toBe(Number(person.birthDate.slice(0, 4)));
+
+          const resolved = resolveHoroscopeByBirthDate(person.birthDate);
+          expect(resolved).not.toBeNull();
+          expect(resolved?.element).toBe(element);
+          expect(resolved?.animal).toBe(animal);
+        }
+      }
+    }
   });
 });
