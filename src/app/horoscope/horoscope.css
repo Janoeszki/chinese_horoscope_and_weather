@@ -5,9 +5,19 @@
   scroll-margin-top: 1.5rem;
 }
 
-.horoscope-card {
+.horoscope-card,
+.horoscope-header-text,
+.birth-form,
+.field-group,
+.select-field,
+.result-block,
+.sign-header,
+.entry-box {
   display: flex;
   flex-direction: column;
+}
+
+.horoscope-card {
   gap: 1.25rem;
   padding: 1.75rem;
   background: var(--wx-surface);
@@ -35,22 +45,25 @@
 }
 
 .horoscope-header-text {
-  display: flex;
-  flex-direction: column;
   gap: 0.2rem;
   min-width: 0;
 }
 
-.horoscope-heading {
+.horoscope-heading,
+.sign-title {
   margin: 0;
-  font-size: 1.2rem;
   font-weight: 600;
+}
+
+.horoscope-heading {
+  font-size: 1.2rem;
 }
 
 .horoscope-subtitle,
 .zodiac-year,
 .element-summary,
-.empty-prompt {
+.empty-prompt,
+.sign-title-chinese {
   margin: 0;
   font-size: 0.95rem;
   color: var(--wx-text-secondary);
@@ -58,9 +71,8 @@
 
 .birth-form,
 .field-group,
-.select-field {
-  display: flex;
-  flex-direction: column;
+.select-field,
+.entry-box {
   gap: 0.4rem;
 }
 
@@ -77,13 +89,21 @@
 }
 
 .date-input,
+.select-input,
+.element-badge,
+.trait-chip,
+.entry-box,
+.action-btn {
+  border-radius: var(--wx-radius-sm);
+}
+
+.date-input,
 .select-input {
   min-height: 2.5rem;
   padding: 0.45rem 0.75rem;
   background: var(--wx-surface);
   color: var(--wx-text-primary);
   border: 1px solid var(--wx-border-control);
-  border-radius: var(--wx-radius-sm);
   font: inherit;
   font-size: 0.95rem;
   transition: border-color 0.15s ease;
@@ -118,8 +138,6 @@
 }
 
 .result-block {
-  display: flex;
-  flex-direction: column;
   gap: 0.9rem;
   padding: 1.1rem 1.25rem;
   background: var(--wx-surface-subtle);
@@ -128,30 +146,32 @@
 }
 
 .sign-header {
-  display: flex;
-  flex-direction: column;
   gap: 0.25rem;
 }
 
 .sign-title-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 0.5rem;
 }
 
 .sign-title {
-  margin: 0;
   font-size: 1.35rem;
-  font-weight: 600;
+}
+
+.sign-title-chinese {
+  margin-top: 0.1rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.3;
 }
 
 .element-badge {
   display: inline-block;
   padding: 0.2rem 0.65rem;
   border: 1px solid #475569;
-  border-radius: var(--wx-radius-sm);
   font-size: 0.82rem;
   font-weight: 600;
 }
@@ -200,20 +220,15 @@
   background: var(--wx-surface);
   color: var(--wx-text-primary);
   border: 1px solid rgba(0, 0, 0, 0.1);
-  border-radius: var(--wx-radius-sm);
   font-size: 0.84rem;
   font-weight: 500;
 }
 
 .entry-box {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
   padding: 0.9rem 1rem;
   background: var(--wx-surface);
   border: 1px solid var(--wx-border-subtle);
   border-left: 4px solid var(--wx-green);
-  border-radius: var(--wx-radius-sm);
 }
 
 .entry-tag {
@@ -238,7 +253,6 @@
   background: var(--wx-green-interactive);
   color: #ffffff;
   border: 1px solid var(--wx-green-interactive);
-  border-radius: var(--wx-radius-sm);
   font: inherit;
   font-size: 0.92rem;
   font-weight: 500;

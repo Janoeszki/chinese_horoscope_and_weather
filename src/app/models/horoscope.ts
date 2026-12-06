@@ -21,6 +21,33 @@ export const CHINESE_ELEMENTS = ['Wood', 'Fire', 'Earth', 'Metal', 'Water'] as c
 
 export type ChineseElement = (typeof CHINESE_ELEMENTS)[number];
 
+export const CHINESE_ANIMAL_CHARACTERS: Readonly<Record<ChineseAnimal, string>> = {
+  Rat: '鼠',
+  Ox: '牛',
+  Tiger: '虎',
+  Rabbit: '兔',
+  Dragon: '龙',
+  Snake: '蛇',
+  Horse: '马',
+  Goat: '羊',
+  Monkey: '猴',
+  Rooster: '鸡',
+  Dog: '狗',
+  Pig: '猪',
+};
+
+export const CHINESE_ELEMENT_CHARACTERS: Readonly<Record<ChineseElement, string>> = {
+  Wood: '木',
+  Fire: '火',
+  Earth: '土',
+  Metal: '金',
+  Water: '水',
+};
+
+export function getChineseHoroscopeName(element: ChineseElement, animal: ChineseAnimal): string {
+  return `${CHINESE_ELEMENT_CHARACTERS[element]}${CHINESE_ANIMAL_CHARACTERS[animal]}`;
+}
+
 export type HoroscopeEntryKind = 'quote' | 'feature';
 export type HoroscopeEntrySource = 'animal' | 'element';
 
@@ -49,6 +76,7 @@ export interface ChineseHoroscope {
   readonly zodiacYear: number | null;
   readonly animal: ChineseAnimal;
   readonly element: ChineseElement;
+  readonly chineseName: string;
   readonly elementSummary: string;
   readonly animalTraits: readonly string[];
   readonly elementTraits: readonly string[];
@@ -336,6 +364,7 @@ export function resolveHoroscopeByBirthDate(birthDate: string): ChineseHoroscope
     zodiacYear,
     animal,
     element,
+    chineseName: getChineseHoroscopeName(element, animal),
     elementSummary: elementProfile.summary,
     animalTraits: animalProfile.traits,
     elementTraits: elementProfile.traits,
@@ -354,6 +383,7 @@ export function resolveHoroscopeBySelection(
     zodiacYear: null,
     animal,
     element,
+    chineseName: getChineseHoroscopeName(element, animal),
     elementSummary: elementProfile.summary,
     animalTraits: animalProfile.traits,
     elementTraits: elementProfile.traits,

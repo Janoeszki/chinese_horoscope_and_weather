@@ -13,6 +13,7 @@ const SAMPLE_HOROSCOPE: ChineseHoroscope = {
   zodiacYear: 2024,
   animal: 'Dragon',
   element: 'Wood',
+  chineseName: '木龙',
   elementSummary: 'Wood adds growth, flexibility, and a cooperative outlook to your sign.',
   animalTraits: ['Ambitious', 'Charismatic', 'Visionary'],
   elementTraits: ['Growth-minded', 'Cooperative', 'Creative'],
