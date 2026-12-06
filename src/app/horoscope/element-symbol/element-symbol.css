@@ -1,0 +1,110 @@
+:host {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.element-symbol {
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.element-symbol-sm {
+  width: 1.05rem;
+  height: 1.05rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.element-symbol-sm .element-svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.element-symbol-md {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--el-border);
+  background: var(--el-bg);
+}
+
+.element-symbol-md .element-svg {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+
+.element-symbol-lg {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--el-border);
+  background: var(--el-bg);
+}
+
+.element-symbol-lg .element-svg {
+  width: 2.15rem;
+  height: 2.15rem;
+}
+
+.element-svg {
+  display: block;
+}
+
+.el-primary {
+  fill: var(--el-primary);
+}
+
+.el-accent {
+  fill: var(--el-accent);
+}
+
+.el-primary-stroke {
+  stroke: var(--el-primary);
+}
+
+.el-accent-stroke {
+  stroke: var(--el-accent);
+}
+
+.symbol-wood {
+  --el-bg: #e7f8ef;
+  --el-border: rgba(6, 130, 64, 0.28);
+  --el-primary: #056f36;
+  --el-accent: #079c4c;
+}
+
+.symbol-fire {
+  --el-bg: #fef2f2;
+  --el-border: rgba(185, 28, 28, 0.26);
+  --el-primary: #991b1b;
+  --el-accent: #c2410c;
+}
+
+.symbol-earth {
+  --el-bg: #fffbeb;
+  --el-border: rgba(180, 83, 9, 0.28);
+  --el-primary: #92400e;
+  --el-accent: #b45309;
+}
+
+.symbol-metal {
+  --el-bg: #ededed;
+  --el-border: rgba(71, 85, 105, 0.3);
+  --el-primary: #334155;
+  --el-accent: #475569;
+}
+
+.symbol-water {
+  --el-bg: #eff6ff;
+  --el-border: rgba(29, 78, 216, 0.26);
+  --el-primary: #1e40af;
+  --el-accent: #0369a1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .element-symbol {
+    transition: none;
+  }
+}
