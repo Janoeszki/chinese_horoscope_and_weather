@@ -29,6 +29,43 @@
   --wx-radius-lg: 12px;
   --wx-shadow-card: 0 2px 12px rgba(0, 0, 0, 0.04);
   --wx-shadow-popover: 0 4px 20px rgba(0, 0, 0, 0.12);
+  --wx-gutter: clamp(0.75rem, 3vw, 1.5rem);
+  --wx-pad-left: max(var(--wx-gutter), env(safe-area-inset-left));
+  --wx-pad-right: max(var(--wx-gutter), env(safe-area-inset-right));
+  --wx-card-pad: clamp(1rem, 3vw, 1.75rem);
+  --wx-card-gap: clamp(0.9rem, 2.5vw, 1.25rem);
+  --wx-inner-pad: clamp(0.85rem, 2.5vw, 1.25rem);
+  --wx-control-min-h: 2.5rem;
+  --wx-hero-pt: clamp(1.35rem, 4vw, 3rem);
+  --wx-hero-pb: clamp(1.75rem, 5vw, 3.5rem);
+  --wx-hero-gap: clamp(0.65rem, 2vw, 1rem);
+  --wx-hero-logo: clamp(4.25rem, 12vw, 7rem);
+  --wx-hero-logo-r: clamp(16px, 3vw, 24px);
+  --wx-hero-title: clamp(1.55rem, 4.5vw, 2.5rem);
+  --wx-hero-sub: clamp(0.78rem, 2vw, 1rem);
+  --wx-hero-tag: clamp(0.875rem, 2.2vw, 1.08rem);
+  --wx-hero-nav: clamp(4.5rem, 13vw, 5.5rem);
+  --wx-hero-icon: clamp(1.35rem, 3.5vw, 1.75rem);
+}
+
+@media (pointer: coarse) {
+  :root {
+    --wx-control-min-h: 2.75rem;
+  }
+}
+
+@media (max-height: 34rem) and (min-width: 30rem) {
+  :root {
+    --wx-hero-pt: 0.85rem;
+    --wx-hero-pb: 1.1rem;
+    --wx-hero-gap: 0.45rem;
+    --wx-hero-logo: 3.25rem;
+    --wx-hero-logo-r: 12px;
+    --wx-hero-title: 1.4rem;
+    --wx-hero-sub: 0.75rem;
+    --wx-hero-tag: 0.84rem;
+    --wx-hero-icon: 1.15rem;
+  }
 }
 
 *,
@@ -49,7 +86,69 @@ body {
   color: var(--wx-text-primary);
   line-height: 1.5;
   overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+}
+
+button,
+a,
+input,
+select {
+  touch-action: manipulation;
+}
+
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Shared button and control focus states */
+.action-btn {
+  min-height: var(--wx-control-min-h);
+  padding: 0.6rem 1.1rem;
+  background: var(--wx-green-interactive);
+  color: #ffffff;
+  border: 1px solid var(--wx-green-interactive);
+  border-radius: var(--wx-radius-sm);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.action-btn:hover:not(:disabled) {
+  background: var(--wx-green-hover);
+  border-color: var(--wx-green-hover);
+}
+
+.action-btn-secondary {
+  background: var(--wx-btn-neutral);
+  color: var(--wx-text-primary);
+  border-color: var(--wx-border-btn);
+}
+
+.action-btn-secondary:hover:not(:disabled) {
+  background: var(--wx-btn-neutral-hover);
+  border-color: #999999;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--wx-green-interactive);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -117,6 +216,9 @@ body {
   background: rgba(255, 255, 255, 0.92) !important;
   color: var(--wx-text-primary) !important;
   font-size: 0.7rem !important;
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.25;
 }
 
 .leaflet-control-attribution a {
@@ -129,6 +231,8 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  max-width: 100%;
+  flex-shrink: 0;
   padding: 0.2rem 0.65rem;
   border: 1px solid #475569;
   border-radius: var(--wx-radius-sm);

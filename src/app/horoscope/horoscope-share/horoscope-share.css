@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  padding: 1rem 1.1rem;
+  padding: var(--wx-inner-pad);
   background: var(--wx-surface);
   border: 1px solid var(--wx-border-subtle);
   border-radius: var(--wx-radius-lg);
@@ -11,6 +11,7 @@
 
 .share-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
@@ -24,7 +25,8 @@
 }
 
 .share-close-btn {
-  padding: 0.25rem 0.65rem;
+  min-height: calc(var(--wx-control-min-h) - 0.25rem);
+  padding: 0.3rem 0.75rem;
   background: var(--wx-btn-neutral);
   color: var(--wx-text-primary);
   border: 1px solid var(--wx-border-btn);
@@ -49,7 +51,8 @@
   font-size: 0.82rem;
   color: var(--wx-text-secondary);
   white-space: pre-line;
-  max-height: 7rem;
+  overflow-wrap: anywhere;
+  max-height: min(7rem, 25dvh);
   overflow-y: auto;
 }
 
@@ -59,7 +62,13 @@
   gap: 0.5rem;
 }
 
-@media (max-width: 24rem) {
+@media (min-width: 44rem) {
+  .share-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 26rem) {
   .share-grid {
     grid-template-columns: 1fr;
   }
@@ -70,7 +79,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  min-height: 2.35rem;
+  min-height: var(--wx-control-min-h);
   padding: 0.45rem 0.75rem;
   background: var(--wx-surface-subtle);
   color: var(--wx-text-primary);
@@ -79,6 +88,7 @@
   font: inherit;
   font-size: 0.88rem;
   font-weight: 500;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease;
