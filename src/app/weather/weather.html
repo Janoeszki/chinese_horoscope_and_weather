@@ -32,8 +32,13 @@
         <button type="button" class="action-btn" (click)="refresh()">Retry</button>
       </div>
     } @else if (condition(); as current) {
-      <p class="condition-main">{{ current.main }}</p>
-      <p class="condition-temp">{{ current.temperatureC }} °C</p>
+      <div class="condition-summary">
+        <app-weather-symbol [condition]="current.main" />
+        <div class="condition-details">
+          <p class="condition-main">{{ current.main }}</p>
+          <p class="condition-temp">{{ current.temperatureC }} °C</p>
+        </div>
+      </div>
       @if (isLoading()) {
         <p class="updating-note">Updating...</p>
       }

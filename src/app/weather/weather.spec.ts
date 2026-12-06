@@ -89,10 +89,11 @@ describe('Weather', () => {
 
     expect(conditionBlock?.getAttribute('aria-busy')).toBe('true');
     expect(conditionBlock?.textContent).toContain('Loading weather for Hasselt...');
+    expect(conditionBlock?.querySelector('app-weather-symbol')).toBeNull();
     expect(refreshButton?.disabled).toBe(true);
   });
 
-  it('renders the main weather condition and temperature when loaded', () => {
+  it('renders the main weather condition, symbol, and temperature when loaded', () => {
     mockService.conditionState.set({
       location: WORLD_WEATHER_LOCATIONS[0],
       main: 'Rain',
@@ -107,8 +108,33 @@ describe('Weather', () => {
     const conditionBlock = el.querySelector('.condition-block');
 
     expect(conditionBlock?.getAttribute('aria-live')).toBe('polite');
+    expect(conditionBlock?.querySelector('app-weather-symbol .weather-symbol')?.getAttribute('data-symbol')).toBe('rain');
     expect(el.querySelector('.condition-main')?.textContent?.trim()).toBe('Rain');
     expect(el.querySelector('.condition-temp')?.textContent?.trim()).toBe('8.4 °C');
+
+    mockService.conditionState.set({
+      location: WORLD_WEATHER_LOCATIONS[0],
+      main: 'Overcast',
+      weatherCode: 3,
+      temperatureC: 7.1,
+      observedAt: '2026-12-05T14:00',
+      timeZone: 'Europe/Brussels',
+    });
+    fixture.detectChanges();
+
+    expect(conditionBlock?.querySelector('app-weather-symbol .weather-symbol')?.getAttribute('data-symbol')).toBe('overcast');
+
+    mockService.conditionState.set({
+      location: WORLD_WEATHER_LOCATIONS[1],
+      main: 'Clear',
+      weatherCode: 0,
+      temperatureC: 15.2,
+      observedAt: '2026-12-05T15:00',
+      timeZone: 'Asia/Tokyo',
+    });
+    fixture.detectChanges();
+
+    expect(conditionBlock?.querySelector('app-weather-symbol .weather-symbol')?.getAttribute('data-symbol')).toBe('clear');
   });
 
   it('renders error alert and calls refresh when Retry is clicked', () => {
@@ -116,9 +142,11 @@ describe('Weather', () => {
 
     const fixture = createWeatherFixture();
     const el = fixture.nativeElement as HTMLElement;
+    const conditionBlock = el.querySelector('.condition-block');
     const alertEl = el.querySelector('[role="alert"]');
     const retryButton = alertEl?.querySelector('button');
 
+    expect(conditionBlock?.querySelector('app-weather-symbol')).toBeNull();
     expect(alertEl?.textContent).toContain('Unable to load weather data. Please try again.');
 
     retryButton?.click();

@@ -90,6 +90,19 @@
   border-radius: var(--wx-radius-md);
 }
 
+.condition-summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.condition-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
 .condition-main {
   margin: 0;
   font-size: 1.35rem;
